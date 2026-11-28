@@ -1,5 +1,5 @@
 import { AnimatePresence, m, useScroll, useSpring } from 'motion/react'
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { useLocation, useOutlet } from 'react-router-dom'
 import { assistant } from '../content/assistant'
 import { easeOutExpo } from '../lib/motion'
@@ -51,6 +51,22 @@ function useScrollToHash() {
   }, [pathname, hash, key])
 }
 
+/**
+ * The Meta Pixel snippet in index.html records the first page view; this
+ * records each later in-app navigation, which never reloads the page.
+ */
+function useMetaPixelPageViews(pathname: string) {
+  const isFirstView = useRef(true)
+  useEffect(() => {
+    if (isFirstView.current) {
+      isFirstView.current = false
+      return
+    }
+    const fbq = (window as { fbq?: (...args: unknown[]) => void }).fbq
+    fbq?.('track', 'PageView')
+  }, [pathname])
+}
+
 /** Turn on section snapping (see index.css) only after the page has rendered and settled */
 function useSnapWhenSettled(pathname: string) {
   useEffect(() => {
@@ -87,6 +103,7 @@ export default function Layout() {
   usePreloadOnIntent()
   useScrollToHash()
   useSnapWhenSettled(pathname)
+  useMetaPixelPageViews(pathname)
 
   return (
     <div className="flex min-h-screen flex-col">
