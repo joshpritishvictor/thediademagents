@@ -37,14 +37,7 @@
       fbq('init', '2186900145234649')
       fbq('track', 'PageView')
     </script>
-    <noscript
-      ><img
-        height="1"
-        width="1"
-        style="display: none"
-        src="https://www.facebook.com/tr?id=2186900145234649&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
+    <!-- End Meta Pixel Code (its <noscript> fallback is at the top of <body>: <img> isn't allowed in <head>) -->
     <noscript>
       <!-- Without JavaScript, show content that would otherwise fade in -->
       <style>
@@ -57,6 +50,13 @@
     </noscript>
   </head>
   <body>
+    <noscript
+      ><img
+        height="1"
+        width="1"
+        style="display: none"
+        src="https://www.facebook.com/tr?id=2186900145234649&ev=PageView&noscript=1"
+    /></noscript>
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
