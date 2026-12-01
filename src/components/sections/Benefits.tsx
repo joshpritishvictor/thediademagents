@@ -5,10 +5,7 @@ import SectionHeading from '../SectionHeading'
 /** The four drains on an advisor's week that the platform removes. Sized to fit one screen on desktop. */
 export default function Benefits() {
   return (
-    <section
-      id="benefits"
-      className="flex flex-col bg-surface"
-    >
+    <section id="benefits" className="flex flex-col bg-surface">
       <div className="container-page my-auto py-16 lg:py-12">
         <SectionHeading
           eyebrow={benefits.eyebrow}
@@ -23,10 +20,10 @@ export default function Benefits() {
         >
           {benefits.items.map(({ title, body }) => (
             <RevealItem key={title} className="h-full">
-              <article className="group flex h-full flex-col bg-card p-7 transition-colors hover:bg-surface-alt lg:p-8">
-                {/* Hairline with a diamond at its centre; stretches across the card on hover */}
+              <article className="flex h-full flex-col bg-card p-7 transition-colors hover:bg-surface-alt lg:p-8">
+                {/* Hairline across the card with a diamond at its centre */}
                 <span
-                  className="flex w-16 items-center gap-2 transition-[width] duration-500 ease-out-expo group-hover:w-full"
+                  className="flex w-full items-center gap-2"
                   aria-hidden="true"
                 >
                   <span className="h-px flex-1 bg-gold-500/60" />

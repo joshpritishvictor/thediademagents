@@ -10,8 +10,6 @@ const CYCLE_MS = 7000
 export default function Problem() {
   return (
     <section className="relative flex flex-col overflow-hidden bg-brand-950 py-14 text-on-dark lg:py-10">
-      <div className="glow-soft" aria-hidden="true" />
-
       {/* Content centred in the one-screen block (see index.css), so the whole block is in view when snapped to */}
       <div className="relative container-page my-auto">
         <SectionHeading
@@ -117,11 +115,10 @@ function ObjectionCarousel() {
               >
                 <p className="eyebrow text-gold-400">{eyebrow}</p>
                 <figure className="mt-5">
-                  <blockquote className="mx-auto max-w-4xl font-display text-2xl leading-snug text-gold-300 italic md:text-[1.75rem]">
+                  <blockquote className="mx-auto max-w-4xl font-display text-2xl leading-snug text-gold-400 md:text-[1.75rem]">
                     “{quote}”
                   </blockquote>
-                  <figcaption className="mt-5 font-sans text-[0.66rem] font-bold tracking-[0.2em] text-on-dark/55 uppercase">
-                    <span aria-hidden="true">— </span>
+                  <figcaption className="mt-5 font-display text-[0.8rem] font-bold text-on-dark/55">
                     {tagline}
                   </figcaption>
                 </figure>

@@ -1,11 +1,11 @@
-import { ArrowRight, ChevronDown } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { m } from 'motion/react'
 import { Fragment } from 'react'
 import { hero } from '../../content/advisors'
 import { Link } from 'react-router-dom'
 import { applyLink, cta } from '../../content/site'
 import { easeOutExpo } from '../../lib/motion'
-import heroBg from '../../assets/images/hero-boardroom.jpg'
+import heroBg from '../../assets/images/hero-background.svg'
 
 export default function Hero() {
   return (
@@ -18,12 +18,6 @@ export default function Hero() {
         decoding="async"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[70%_center]"
       />
-      {/* Navy wash so the copy on the left stays legible over the photo */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-linear-to-r from-brand-950/85 via-brand-950/45 to-brand-950/10"
-        aria-hidden="true"
-      />
-      <div className="glow-soft" aria-hidden="true" />
 
       {/* The copy on the left, the block vertically centred in the hero */}
       <div className="hero-stage relative container-page grid items-center gap-10 pt-28 pb-14 md:pt-36 lg:flex-1 lg:grid-cols-12 lg:content-center lg:gap-12 lg:pt-28 lg:pb-24">
@@ -44,7 +38,7 @@ export default function Hero() {
                   <Fragment key={wi}>
                     <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">
                       <m.span
-                        className={`inline-block ${li > 0 ? 'accent' : ''}`}
+                        className={`inline-block ${li > 0 ? 'accent text-gold-400' : ''}`}
                         initial={{ y: '110%' }}
                         animate={{ y: 0 }}
                         transition={{
@@ -62,40 +56,21 @@ export default function Hero() {
             ))}
           </h1>
 
-          <m.p
-            className="hero-body mt-6 max-w-xl text-lg leading-relaxed text-on-dark/70 lg:mt-7 xl:text-xl"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8, ease: easeOutExpo }}
-          >
+          <m.p className="hero-body mt-6 max-w-xl text-lg leading-relaxed text-on-dark/70 lg:mt-7 xl:text-xl">
             {hero.body}
           </m.p>
 
-          <m.div
-            className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4 lg:mt-9"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.95, ease: easeOutExpo }}
-          >
+          <m.div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4 lg:mt-9">
             {/* Down to the D.I.S.C. section, like the scroll cue */}
-            <a
-              href="#disc"
-              className="btn-navy border border-gold-500/40"
-            >
+            <a href="#disc" className="btn-navy border border-gold-500/40">
               <span>{cta.startDisc}</span>
             </a>
-            {/* Same treatment as the footer's button: a glint crossing it every few seconds, the arrow nudging on hover */}
-            <Link to={applyLink.to} className="group btn-gold">
-              <span
-                className="pointer-events-none absolute! inset-y-0 left-0 w-1/3 animate-shine bg-gradient-to-r from-transparent via-gold-300/80 to-transparent"
-                aria-hidden="true"
-              />
+            {/* Styled like the D.I.S.C. button beside it, in gold text */}
+            <Link
+              to={applyLink.to}
+              className="btn-navy border border-gold-500/40 text-gold-400"
+            >
               <span>{applyLink.label}</span>
-              <ArrowRight
-                size={16}
-                className="transition-transform duration-500 ease-out-expo group-hover:translate-x-1"
-                aria-hidden="true"
-              />
             </Link>
           </m.div>
         </div>
@@ -104,10 +79,7 @@ export default function Hero() {
         <m.a
           href="#disc"
           aria-label="Scroll to the next section"
-          className="scroll-cue absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-sans text-[0.6rem] font-bold tracking-[0.3em] text-on-dark/50 uppercase transition-colors hover:text-gold-400 lg:flex"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1.6 }}
+          className="scroll-cue absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-display text-[0.8rem] font-bold text-on-dark/50 transition-colors hover:text-gold-400 lg:flex"
         >
           Scroll
           <ChevronDown

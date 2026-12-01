@@ -6,7 +6,7 @@ const brand = site.shortName
 const name = env.VITE_ASSISTANT_NAME?.trim() || 'Aurelia'
 // The two services, as named in src/content/advisors.ts (pricing.plans)
 const flex = `${brand} Flex`
-const premium = `${brand} Premium`
+const premium = `${brand} Premium Flex`
 
 /** The AI assistant's chat window (src/components/Assistant.tsx); answers come from functions/api/assistant.ts */
 export const assistant = {
@@ -52,7 +52,7 @@ export const assistant = {
     '/services/': [
       `What’s the difference between ${flex} and ${premium}?`,
       'What does the monthly management fee cover?',
-      `Is the ${premium} rate locked in?`,
+      `What is the ${premium} founding offer?`,
     ],
     '/who-thrives/': [
       'Do I need to be licensed in Alberta?',

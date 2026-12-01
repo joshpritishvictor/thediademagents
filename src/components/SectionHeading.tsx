@@ -3,7 +3,7 @@ import Reveal from './Reveal'
 
 type SectionHeadingProps = {
   eyebrow?: string
-  /** Plain words, then the italic gold phrase, then optional plain words after it */
+  /** The heading in parts (kept as parts so the copy reads the same); all set alike, the gold accent is saved for page titles */
   title: string | [string, string] | [string, string, string]
   description?: ReactNode
   align?: 'left' | 'center'
@@ -13,7 +13,7 @@ type SectionHeadingProps = {
   className?: string
 }
 
-/** Eyebrow, serif heading with an italic accent, optional lead */
+/** Eyebrow, serif heading, optional lead */
 export default function SectionHeading({
   eyebrow,
   title,
@@ -36,12 +36,7 @@ export default function SectionHeading({
         className={`mt-6 ${size === 'md' ? 'display-md' : 'display-lg'} ${light ? 'text-on-dark' : 'text-brand-950'}`}
       >
         {plain}
-        {accent && (
-          <>
-            {' '}
-            <em className="accent">{accent}</em>
-          </>
-        )}
+        {accent && <> {accent}</>}
         {tail && <> {tail}</>}
       </h2>
       {description && (

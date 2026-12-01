@@ -80,7 +80,7 @@ export default function ChannelIcon({
 /** A channel as a small labelled badge on beige: its mark, then its name */
 export function ChannelChip({ channel }: { channel: Channel }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-surface-alt px-3 py-1.5 font-sans text-xs font-semibold text-brand-950">
+    <span className="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-surface-alt px-3 py-1.5 font-display text-xs font-semibold text-brand-950">
       <ChannelIcon channel={channel} size={14} className="text-gold-600" />
       {channelName(channel)}
     </span>

@@ -13,7 +13,7 @@ import {
 import OrbitMark from './OrbitMark'
 
 const linkClass =
-  'link-line font-sans text-sm text-on-dark/65 transition-colors hover:text-on-dark'
+  'link-line font-display text-sm text-on-dark/65 transition-colors hover:text-on-dark'
 const contactClass = 'inline-flex items-start gap-2.5 text-left'
 
 export default function Footer() {
@@ -67,8 +67,15 @@ export default function Footer() {
 
           <FooterColumn title="Contact">
             <li>
-              <a href={site.contact.phoneHref} className={`${contactClass} ${linkClass}`}>
-                <Phone size={15} className="mt-[0.2em] shrink-0" aria-hidden="true" />
+              <a
+                href={site.contact.phoneHref}
+                className={`${contactClass} ${linkClass}`}
+              >
+                <Phone
+                  size={15}
+                  className="mt-[0.2em] shrink-0"
+                  aria-hidden="true"
+                />
                 {site.contact.phone}
               </a>
             </li>
@@ -77,12 +84,22 @@ export default function Footer() {
                 href={`mailto:${site.contact.email}`}
                 className={`${contactClass} break-all ${linkClass}`}
               >
-                <Mail size={15} className="mt-[0.2em] shrink-0" aria-hidden="true" />
+                <Mail
+                  size={15}
+                  className="mt-[0.2em] shrink-0"
+                  aria-hidden="true"
+                />
                 {site.contact.email}
               </a>
             </li>
-            <li className={`${contactClass} font-sans text-sm text-on-dark/65`}>
-              <MapPin size={15} className="mt-[0.2em] shrink-0" aria-hidden="true" />
+            <li
+              className={`${contactClass} font-display text-sm text-on-dark/65`}
+            >
+              <MapPin
+                size={15}
+                className="mt-[0.2em] shrink-0"
+                aria-hidden="true"
+              />
               {site.location}
             </li>
           </FooterColumn>
@@ -92,19 +109,16 @@ export default function Footer() {
         <div className="mt-10 flex flex-col gap-6 border-t border-on-dark/10 pt-8 text-center md:flex-row md:items-center md:justify-between md:gap-10 md:text-left">
           <div>
             <h2 className="font-display text-[1.6rem] leading-snug text-on-dark">
-              {finalCta.heading[0]}{' '}
-              <em className="accent">{finalCta.heading[1]}</em>
+              {finalCta.heading[0]} {finalCta.heading[1]}
             </h2>
-            <p className="mt-2 font-sans text-sm leading-relaxed text-on-dark/65">
+            <p className="mt-2 font-display text-sm leading-relaxed text-on-dark/65">
               {finalCta.body}
             </p>
           </div>
-          <Link to={applyLink.to} className="group btn-gold shrink-0 self-center md:self-auto">
-            {/* A glint crossing the button every few seconds */}
-            <span
-              className="pointer-events-none absolute! inset-y-0 left-0 w-1/3 animate-shine bg-gradient-to-r from-transparent via-gold-300/80 to-transparent"
-              aria-hidden="true"
-            />
+          <Link
+            to={applyLink.to}
+            className="group btn-gold shrink-0 self-center md:self-auto"
+          >
             <span>{cta.apply}</span>
             <ArrowRight
               size={16}
@@ -116,7 +130,7 @@ export default function Footer() {
       </div>
 
       <div>
-        <div className="container-page flex flex-wrap items-center justify-center gap-4 pb-5 text-center font-sans text-[0.68rem] tracking-[0.08em] text-on-dark/45 uppercase sm:justify-between sm:text-left">
+        <div className="container-page flex flex-wrap items-center justify-center gap-4 pb-5 text-center font-display text-[0.8rem] text-on-dark/45 sm:justify-between sm:text-left">
           <p>
             &copy; {new Date().getFullYear()} {site.legalName}
           </p>
@@ -144,7 +158,7 @@ function FooterColumn({
 }) {
   return (
     <div className={`text-center sm:text-left ${className}`}>
-      <p className="eyebrow text-gold-500">{title}</p>
+      <p className="eyebrow text-gold-400">{title}</p>
       <ul className="mt-4 space-y-2.5">{children}</ul>
     </div>
   )

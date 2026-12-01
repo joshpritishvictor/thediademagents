@@ -73,7 +73,7 @@ export default function ApplyForm() {
         aria-labelledby="apply-form-heading"
       >
         {wantsCall && (
-          <p className="border-l-2 border-gold-500 pl-4 font-display text-base text-brand-950 italic sm:col-span-2">
+          <p className="border-l-2 border-gold-500 pl-4 font-display text-base text-brand-950 sm:col-span-2">
             You asked for a 20-minute introduction call. Leave your details
             below and we’ll reach out to schedule it.
           </p>
@@ -173,7 +173,7 @@ export default function ApplyForm() {
           className="hidden"
         />
 
-        <label className="flex items-start gap-3 font-sans text-sm text-ink-muted sm:col-span-2">
+        <label className="flex items-start gap-3 font-display text-sm text-ink-muted sm:col-span-2">
           <input
             name="consent"
             type="checkbox"
@@ -186,7 +186,7 @@ export default function ApplyForm() {
         {status === 'error' && (
           <p
             role="alert"
-            className="border-l-2 border-red-700 pl-4 font-sans text-sm font-medium text-red-800 sm:col-span-2"
+            className="border-l-2 border-red-700 pl-4 font-display text-sm font-medium text-red-800 sm:col-span-2"
           >
             {error}
           </p>
@@ -244,7 +244,7 @@ function SuccessDialog({
         <CheckCircle2
           size={48}
           strokeWidth={1.5}
-          className="mx-auto text-gold-500"
+          className="mx-auto text-gold-600"
         />
         <h2 id="apply-success-title" className="mt-6 display-md text-brand-950">
           {applyForm.success.heading}
@@ -272,7 +272,7 @@ function Field({
 }) {
   return (
     <label className={`grid gap-1 ${wide ? 'sm:col-span-2' : ''}`}>
-      <span className="eyebrow text-[0.62rem] text-brand-950/70">
+      <span className="font-display text-sm font-semibold text-brand-950/80">
         {label}
         {required && <span className="text-gold-600"> *</span>}
       </span>

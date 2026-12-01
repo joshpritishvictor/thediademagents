@@ -16,10 +16,7 @@ const CYCLE_MS = DISC_CYCLE_MS
 
 export default function Disc() {
   return (
-    <section
-      id="disc"
-      className="flex flex-col bg-surface"
-    >
+    <section id="disc" className="flex flex-col bg-surface">
       <ProfessionsTicker />
       <div className="container-page my-auto py-20 lg:py-4">
         {/* Two columns in two rows: the heading shares its row with the circle row, so the circles sit level with it; the text and the stage panel share the second */}
@@ -36,7 +33,7 @@ export default function Disc() {
                 <p
                   key={i}
                   className={
-                    i === 2 ? 'font-display text-xl text-brand-950 italic' : ''
+                    i === 2 ? 'font-display text-xl text-brand-950' : ''
                   }
                 >
                   {p}
@@ -78,7 +75,7 @@ function ProfessionsTicker() {
       className="overflow-hidden border-y border-gold-500/25 bg-brand-950 pt-5 pb-4"
       aria-hidden="true"
     >
-      <div className="flex w-max animate-marquee gap-12 font-display text-sm tracking-[0.2em] whitespace-nowrap text-gold-400/80 uppercase">
+      <div className="flex w-max animate-marquee gap-12 font-display text-sm whitespace-nowrap text-gold-400/80">
         {[...professions, ...professions, ...professions, ...professions].map(
           (p, i) => (
             <span key={i} className="flex items-center gap-12">
@@ -177,7 +174,7 @@ function StageTabs() {
                     {letter}
                   </span>
                   <span
-                    className={`font-sans text-[0.6rem] font-bold tracking-[0.22em] uppercase ${
+                    className={`font-display text-[0.8rem] font-bold ${
                       selected ? 'text-on-dark/70' : 'text-ink-muted'
                     }`}
                   >
