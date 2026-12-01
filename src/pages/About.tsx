@@ -17,11 +17,11 @@ export default function About() {
       />
 
       {/* The page opens on who sits at the table, so its top padding clears the fixed header */}
-      <section className="relative overflow-hidden bg-surface pt-28 pb-20 md:pt-36 md:pb-24">
+      <section className="page-top relative overflow-hidden bg-surface pb-20 md:pb-24">
         <div className="container-page">
           <div>
             <m.p
-              className="eyebrow"
+              className="eyebrow-page"
               initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
@@ -29,27 +29,21 @@ export default function About() {
               {table.eyebrow}
             </m.p>
             <m.h1
-              className="mt-6 display-page text-brand-950"
+              className="mt-3 display-page text-brand-950"
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.1, ease: easeOutExpo }}
             >
-              {table.heading[0]}{' '}
-              <em className="accent">{table.heading[1]}</em>
+              {table.heading[0]} <em className="accent">{table.heading[1]}</em>
             </m.h1>
-            <m.p
-              className="mt-6 text-lg text-ink-muted md:text-xl"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3, ease: easeOutExpo }}
-            >
+            <m.p className="mt-4 text-lg text-ink-muted md:text-xl">
               {table.intro}
             </m.p>
           </div>
 
           <Reveal
             staggerChildren={0.1}
-            className="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4"
+            className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4"
           >
             {table.seats.map(({ name, icon: Icon, body }) => (
               <RevealItem key={name} className="h-full">
@@ -76,16 +70,14 @@ export default function About() {
       <section className="border-t border-ink/10 bg-surface-alt py-16 md:py-20">
         <Reveal className="container-page">
           <div className="panel-dark mx-auto max-w-5xl overflow-hidden p-8 text-on-dark md:p-10 lg:p-12">
-            <div className="glow-soft" aria-hidden="true" />
-
             <div className="relative grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
               {/* The headline figure */}
               <div className="lg:col-span-4 lg:border-r lg:border-gold-500/25 lg:pr-8">
                 <p className="eyebrow text-gold-400">{promise.eyebrow}</p>
-                <p className="mt-5 font-display text-[6rem] leading-none text-gold-500 lining-nums md:text-[7.5rem]">
+                <p className="mt-5 font-sans text-[6rem] leading-none font-semibold text-gold-400 lining-nums md:text-[7.5rem]">
                   {promise.note.value}
                 </p>
-                <p className="mt-2 font-sans text-[0.72rem] font-bold tracking-[0.3em] text-on-dark/60 uppercase">
+                <p className="mt-2 font-display text-[0.8rem] font-bold text-on-dark/60">
                   {promise.note.label}
                 </p>
               </div>
@@ -93,8 +85,7 @@ export default function About() {
               {/* What the figure means */}
               <div className="lg:col-span-8">
                 <h2 className="display-lg text-on-dark">
-                  {promise.heading[0]}{' '}
-                  <em className="accent">{promise.heading[1]}</em>
+                  {promise.heading[0]} {promise.heading[1]}
                 </h2>
                 <p className="mt-5 max-w-2xl text-lg leading-relaxed text-on-dark/70">
                   {promise.body}

@@ -8,8 +8,6 @@ import Seo from '../components/Seo'
 import { who } from '../content/advisors'
 import { easeOutExpo } from '../lib/motion'
 
-const inView = { once: true, margin: '-80px' } as const
-
 /** Who Thrives: the kind of advisor who gets the most from the service */
 export default function WhoThrives() {
   return (
@@ -25,18 +23,18 @@ export default function WhoThrives() {
 function Hero() {
   const { founding } = who.aside
   return (
-    <section className="relative overflow-hidden bg-surface pt-28 pb-20 md:pt-36 md:pb-24">
+    <section className="page-top relative overflow-hidden bg-surface pb-20 md:pb-24">
       <div className="relative container-page grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7 lg:self-start">
           <m.p
-            className="eyebrow"
+            className="eyebrow-page"
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
             {who.eyebrow}
           </m.p>
-          <h1 className="mt-6 display-page text-brand-950">
+          <h1 className="mt-3 display-page text-brand-950">
             {who.heading.map((line, li) => (
               <span key={line} className="block">
                 {line.split(' ').map((word, wi) => (
@@ -60,22 +58,12 @@ function Hero() {
               </span>
             ))}
           </h1>
-          <m.p
-            className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted md:text-xl"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7, ease: easeOutExpo }}
-          >
+          <m.p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-muted md:text-xl">
             {who.intro}
           </m.p>
         </div>
 
-        <m.div
-          className="mx-auto w-full max-w-md lg:col-span-5 lg:mr-0"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.4, ease: easeOutExpo }}
-        >
+        <m.div className="mx-auto w-full max-w-md lg:col-span-5 lg:mr-0">
           <SpotsCount
             spots={founding.spots}
             label={founding.spotsLabel}
@@ -105,32 +93,24 @@ function SpotsCount({
   return (
     <div className="panel px-6 py-6 text-center sm:px-8 sm:py-7">
       {/* One line from small tablets up; it may wrap on the narrowest phones */}
-      <p className="eyebrow leading-relaxed sm:whitespace-nowrap">{label.join(' ')}</p>
+      <p className="eyebrow leading-relaxed sm:whitespace-nowrap">
+        {label.join(' ')}
+      </p>
 
       <Counter
         value={spots}
         delay={0.7}
         duration={2.2}
-        // The gradient only paints inside the box, so the box keeps a full line plus padding around the digits; the negative margins (in em, so they scale with the number) pull it back tight under the label
-        className="-mt-[0.04em] -mb-[0.12em] block animate-gleam bg-[linear-gradient(110deg,var(--gold-600)_40%,var(--gold-300)_50%,var(--gold-600)_60%)] bg-[length:250%_100%] bg-clip-text py-[0.08em] font-numeral text-[6rem] leading-none font-semibold text-transparent lining-nums tabular-nums sm:text-[7.25rem]"
+        className="block font-sans text-[6rem] leading-none font-semibold text-gold-600 lining-nums tabular-nums sm:text-[7.25rem]"
       />
 
-      <m.span
-        className="rule-gold mx-auto mt-3 w-16"
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: 1 }}
-        transition={{ duration: 1.2, delay: 1.2, ease: easeOutExpo }}
-        aria-hidden="true"
-      />
+      <m.span className="mx-auto mt-3 rule-gold w-16" aria-hidden="true" />
 
       <ul className="mt-6 space-y-2.5 text-left">
-        {points.map((point, i) => (
+        {points.map((point) => (
           <m.li
             key={point}
             className="flex items-start gap-3 text-sm leading-relaxed text-ink-muted"
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 1.5 + i * 0.12, ease: easeOutExpo }}
           >
             <span
               className="mt-[0.2rem] grid size-4 shrink-0 place-items-center rounded-full bg-gold-500 text-brand-950"
@@ -193,15 +173,8 @@ function Traits() {
 
         {/* Phones and tablets: every trait listed */}
         <ul className="mt-10 divide-y divide-ink/10 border-y border-ink/10 lg:hidden">
-          {traits.map(({ icon: Icon, title, body }, i) => (
-            <m.li
-              key={title}
-              className="flex gap-4 py-5"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={inView}
-              transition={{ duration: 0.6, delay: i * 0.05, ease: easeOutExpo }}
-            >
+          {traits.map(({ icon: Icon, title, body }) => (
+            <m.li key={title} className="flex gap-4 py-5">
               <span
                 className="grid size-10 shrink-0 place-items-center rounded-full border border-gold-500/50 text-gold-600"
                 aria-hidden="true"
@@ -223,11 +196,7 @@ function Traits() {
         {/* Desktop: the expanding panels */}
         <m.div
           ref={ref}
-          className="@container relative mt-12 hidden h-[19rem] overflow-hidden 2xl:h-[16rem] rounded-xl shadow-[0_40px_80px_-50px_rgb(0_0_0/0.55)] lg:flex"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={inView}
-          transition={{ duration: 0.8, ease: easeOutExpo }}
+          className="@container relative mt-12 hidden h-[19rem] overflow-hidden rounded-xl shadow-[0_40px_80px_-50px_rgb(0_0_0/0.55)] lg:flex 2xl:h-[16rem]"
           onPointerEnter={() => setHeld(true)}
           onPointerLeave={() => {
             clearTimeout(hoverTimer.current)
@@ -276,7 +245,9 @@ function Traits() {
                 {/* The tint: navy when closed, gold when open */}
                 <span
                   className={`absolute inset-0 transition-colors duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] ${
-                    open ? 'bg-gold-500/92' : 'bg-brand-950/85 hover:bg-brand-950/75'
+                    open
+                      ? 'bg-gold-500/92'
+                      : 'bg-brand-950/85 hover:bg-brand-950/75'
                   }`}
                   aria-hidden="true"
                 />
@@ -298,10 +269,14 @@ function Traits() {
                     </span>
                     {open && (
                       <m.span
-                        className="rounded-full border border-brand-950/30 px-3 py-1 font-sans text-[0.62rem] font-bold tracking-[0.2em] whitespace-nowrap text-brand-950 uppercase"
+                        className="rounded-sm border border-brand-950/30 px-3 py-1 font-display text-[0.8rem] font-bold whitespace-nowrap text-brand-950"
                         initial={{ opacity: 0, x: -8 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.6, delay: 0.45, ease: easeOutExpo }}
+                        transition={{
+                          duration: 0.6,
+                          delay: 0.45,
+                          ease: easeOutExpo,
+                        }}
                       >
                         {label}
                       </m.span>
@@ -311,7 +286,7 @@ function Traits() {
 
                 {/* Closed: the label running up the strip, centred in the space below the icon */}
                 <span
-                  className={`absolute top-[5.5rem] bottom-5 left-1/2 flex -translate-x-1/2 rotate-180 items-center font-sans text-[0.66rem] font-bold tracking-[0.24em] whitespace-nowrap text-on-dark/60 uppercase transition-opacity [writing-mode:vertical-rl] ${
+                  className={`absolute top-[5.5rem] bottom-5 left-1/2 flex -translate-x-1/2 rotate-180 items-center font-display text-[0.8rem] font-bold whitespace-nowrap text-on-dark/60 transition-opacity [writing-mode:vertical-rl] ${
                     open
                       ? 'opacity-0 duration-200'
                       : 'opacity-100 delay-500 duration-500'

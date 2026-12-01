@@ -4,12 +4,15 @@ import {
   Calculator,
   CalendarCheck,
   ClipboardList,
+  FileText,
   Handshake,
   Megaphone,
   MessagesSquare,
+  Receipt,
   RefreshCw,
   Scale,
   Star,
+  Users,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -20,7 +23,7 @@ const brand = site.shortName
 export const hero = {
   eyebrow: 'For Insurance Advisors',
   headline: ['Spend Less Time Prospecting.', 'More Time Advising.'],
-  body: `We handle what happens before the meeting so you can focus on what happens in it. Targeted acquisition, structured qualification, and an independent CPA at the table — so the objections that kill most files never come up.`,
+  body: `We handle what happens before the meeting so you can focus on what happens in it. Targeted acquisition, structured qualification, and an independent CPA at the table, so the objections that kill most files never come up.`,
 }
 
 export const disc = {
@@ -37,7 +40,7 @@ export const disc = {
     {
       letter: 'D',
       title: 'Discovery',
-      body: 'We explore their business structure, retained earnings, and financial gaps — so you arrive knowing their pain points before the first conversation.',
+      body: 'We explore their business structure, retained earnings, and financial gaps so you arrive knowing their pain points before the first conversation.',
     },
     {
       letter: 'I',
@@ -47,7 +50,7 @@ export const disc = {
     {
       letter: 'S',
       title: 'Strategic',
-      body: 'We identify which professional disciplines are most relevant (insurance, accounting, investments,legal) and coordinate the right team for the meeting.',
+      body: 'We identify which professional disciplines are most relevant (insurance, accounting, investments, legal) and coordinate the right team for the meeting.',
     },
     {
       letter: 'C',
@@ -67,7 +70,7 @@ export const problem = {
   objections: [
     {
       title: 'The Accountant Objection',
-      eyebrow: 'Objection 01 — The deal-killer',
+      eyebrow: 'The deal-killer',
       quote:
         'This sounds incredible, but I need to run this by my accountant first. Why hasn’t my accountant told me about this?',
       tagline: 'The objection that stalls corporate files',
@@ -75,28 +78,28 @@ export const problem = {
     },
     {
       title: 'The Decision-Maker Runaround',
-      eyebrow: 'Objection 02 — The delay tactic',
+      eyebrow: 'The delay tactic',
       quote:
         'I love this strategy, but I need to talk to my spouse and business partners before I can make any decisions.',
       tagline: 'The runaround that kills closing momentum',
       answer:
-        'During our 10–15 minute D.I.S.C. intake call, our Client Relationship Managers identify all voting shareholders, partners, and spouses in advance. We confirm that every primary decision-maker is present at the consultation — so you never have to pitch twice.',
+        'During our 10–15 minute D.I.S.C. intake call, our Client Relationship Managers identify all voting shareholders, partners, and spouses in advance. We confirm that every primary decision-maker is present at the consultation so you never have to pitch twice.',
     },
     {
       title: 'The Legal Complexity Stall',
-      eyebrow: 'Objection 03 — The structural excuse',
+      eyebrow: 'The structural excuse',
       quote:
         'We need to update our shareholder agreement and restructure our holding company before we can touch this.',
       tagline: 'The roadblock that shelves complex plans',
-      answer: `Legal and corporate roadblocks don’t derail the opportunity. ${brand} coordinates an established network of independent legal professionals who handle corporate restructuring, shareholder agreements, and contract execution — keeping the file moving without ever stalling.`,
+      answer: `Legal and corporate roadblocks don’t derail the opportunity. ${brand} coordinates an established network of independent legal professionals who handle corporate restructuring, shareholder agreements, and contract execution, keeping the file moving without ever stalling.`,
     },
     {
       title: 'The Cash-Flow Uncertainty',
-      eyebrow: 'Objection 04 — The unqualified time-waster',
+      eyebrow: 'The unqualified time-waster',
       quote:
         'This makes complete sense, but we simply don’t have the funds or cash flow to commit to this right now.',
       tagline: 'The objection that proves the lead was unvetted',
-      answer: `You never spend your valuable advisory time in meetings with cash-strapped leads. ${brand}’s front-end qualification screens for corporate surplus and cash-flow capacity before anything is booked. If a prospect isn’t in a position to act, they don’t reach your calendar — they stay in our nurture pipeline until they are.`,
+      answer: `You never spend your valuable advisory time in meetings with cash-strapped leads. ${brand}’s front-end qualification screens for corporate surplus and cash-flow capacity before anything is booked. If a prospect isn’t in a position to act, they don’t reach your calendar. They stay in our nurture pipeline until they are.`,
     },
   ] satisfies {
     title: string
@@ -158,7 +161,6 @@ export type ComparisonGroup = {
 }
 
 const both: Plan['id'][] = ['flex', 'premium']
-const premium: Plan['id'][] = ['premium']
 
 export type ProcessStep = {
   icon: LucideIcon
@@ -287,18 +289,13 @@ export const solution = {
       label: 'After the meeting',
       items: [
         {
-          lead: 'Ongoing client opportunities',
-          text: `through ${brand}’s rotating allocation system, with no per-appointment fees`,
-          plans: premium,
-        },
-        {
           text: 'Dedicated follow-up support to keep prospective clients engaged after their meetings',
           plans: both,
         },
         {
           lead: 'Priority access to reassigned clients:',
           text: 'first consideration for suitable opportunities released by other advisors',
-          plans: premium,
+          plans: both,
         },
       ],
     },
@@ -308,15 +305,15 @@ export const solution = {
         {
           lead: 'Senior Advisor Partnership:',
           text: 'co-advise with an experienced advisor on eligible cases.',
-          plans: premium,
+          plans: both,
         },
         {
           text: 'Regular advisor check-ins and performance reviews',
-          plans: premium,
+          plans: both,
         },
         {
           text: 'Dedicated administrative and coordination support',
-          plans: premium,
+          plans: both,
         },
       ],
     },
@@ -348,7 +345,7 @@ export type Plan = {
 }
 
 export const pricing = {
-  eyebrow: 'Our Services',
+  eyebrow: 'Pay As You Go',
   heading: ['Choose the Service That Fits', 'Your Practice'],
   plans: [
     {
@@ -356,9 +353,9 @@ export const pricing = {
       label: `${brand}`,
       name: 'Flex',
       tagline: 'Qualified Appointments. Greater Flexibility.',
-      price: '$999',
-      period: 'per month management fee',
-      note: '+ $800 per qualified, attended appointment',
+      price: '$750',
+      period: 'per client + GST, on a 6-month contract',
+      note: '+ $1,500 per month management fee + GST',
       features: [
         'Targeted digital client acquisition campaigns',
         'Personal prospect engagement and qualification',
@@ -369,17 +366,18 @@ export const pricing = {
         'Access to independent legal professionals when needed',
       ],
       footnote:
-        'Enhanced management with ongoing follow-up and advisor check-ins available at $999/month.',
+        'Every client is the same price, with no discount from the 5th client.',
       cta: `Explore ${brand} Flex`,
     },
     {
       id: 'premium',
       label: `${brand}`,
-      name: 'Premium',
+      name: 'Premium Flex',
       tagline: 'Your Comprehensive Acquisition & Coordination Service.',
-      price: '$4,999',
-      period: `per month, ${brand} Premium Advisor rate`,
-      note: 'Locked in for the life of your contract. First 20 advisors only.',
+      price: '$750',
+      period:
+        'per client + GST for the first 4 clients each month, then $500 + GST',
+      note: 'On a 1-year or 2-year contract, with no maximum. Founding offer for the first 20 advisors.',
       features: [
         `Everything in ${brand} Flex`,
         'Comprehensive targeted acquisition campaigns',
@@ -391,76 +389,145 @@ export const pricing = {
         'Regular advisor check-ins and performance reviews',
         'Dedicated administrative and coordination support',
       ],
-      cta: `Apply as a ${brand} Premium Advisor`,
+      cta: `Apply for ${brand} Premium Flex`,
       featured: true,
-      badge: `${brand} Premium Advisor Offer`,
+      badge: `${brand} Premium Flex Founding Offer`,
     },
   ] satisfies Plan[],
-  disclaimer: `${brand} Premium is a comprehensive monthly coordination service. No minimum or maximum appointment volume is guaranteed. ${brand} Premium Advisor pricing is locked in for the life of the advisor’s service contract and is available exclusively to the first 20 enrolled advisors. Once all 20 spots are filled, standard rates will apply to new enrolments. ${brand} reserves the right to close ${brand} Premium Advisor enrolment at any time. Appointment fees under ${brand} Flex are separate from monthly management fees. All regulated professional services are provided by independent licensed professionals.`,
+  disclaimer: `Both plans charge a management fee of $1,500 + GST per month, plus a per-client fee. The management fee does not cover ad spend. No minimum or maximum client volume is guaranteed. ${brand} Flex is on a 6-month contract at $750 + GST per client. ${brand} Premium Flex is on a 1-year or 2-year contract at $750 + GST per client for the first 4 clients each month, then $500 + GST per client. Founding offer, ${brand} Premium Flex only: the first 20 advisors to enrol get 1 month free on a 1-year contract, or 3 months free on a 2-year contract. A free month means no management fee and no per-client fees that month. There is no offer on ${brand} Flex. All regulated professional services are provided by independent licensed professionals.`,
+}
+
+/** One line of a plan's terms; both plans list the same labels in the same order, so the cards compare row by row */
+export type FeeTerm = {
+  label: string
+  value: string
+  /** Shown beside the label on the term's tile */
+  icon: LucideIcon
+  /** Set in gold: the terms to draw the eye to on this plan */
+  highlight?: boolean
 }
 
 export type FeePlan = {
   id: Plan['id']
-  /** Billing model, e.g. "Pay as you go" */
-  kicker: string
   name: string
-  /** The headline fee and what it is charged per */
-  price: string
+  /** The per-client prices, one line each: the figure (with the plan's tax), then when it applies */
+  prices: { label: string; figure: string }[]
   tax: string
-  per: string
-  /** The one-line promise under the fee: how many clients the service covers */
-  promise: string
-  /** An optional footnote, shown smaller at the end of the promise's line */
-  promiseNote?: string
-  /** Optional all-in total line */
-  total?: string
-  /** A plan whose features this one includes; they are summed up in one line rather than repeated */
-  inherits?: Plan['id']
+  /** How the plan works, term by term */
+  terms: FeeTerm[]
+  /** An offer set out as its own highlighted box after the terms, level with the other card's last term */
+  offer?: {
+    label: string
+    badge: string
+    /** Each deal as a large figure and the contract it comes with */
+    deals: { value: string; when: string }[]
+    note: string
+    /** An optional price shown in the box after the deals (with the plan's tax) */
+    price?: { figure: string; label: string }
+  }
   featured?: boolean
 }
 
-/** What each service costs, laid out fee by fee, then what it includes */
+/** What each service costs: how each plan charges and differs, then the management fee both share and what it includes */
 export const fees = {
-  includedLabel: 'What’s included',
-  /** The one line that stands in for an inherited plan's features, e.g. "Everything in Diadem Flex" */
-  everythingIn: (name: string) => `Everything in ${name}`,
+  /**
+   * The savings calculator: what a month of per-client fees costs on each
+   * plan, and the difference. The rates must match the prices on the cards.
+   */
+  calculator: {
+    eyebrow: 'See your savings with Premium Flex',
+    title: ['See your savings', 'with Premium Flex'],
+    body: 'The more clients you take on each month, the more you save.',
+    inputLabel: 'Clients per month',
+    min: 1,
+    max: 20,
+    start: 8,
+    ticks: [1, 5, 10, 15, 20],
+    rates: {
+      /** Every client on Flex, and the first clients each month on Premium Flex */
+      base: 750,
+      /** Each client on Premium Flex after the first `threshold` in a month */
+      reduced: 500,
+      threshold: 4,
+    },
+    plans: { flex: 'Flex', premium: 'Premium Flex' },
+    savingsLabel: 'Your savings',
+    perMonth: 'Per month',
+    perYear: 'Per year',
+    /** Shown while the client count is at or under the threshold, when both plans cost the same */
+    noSavings: 'Both plans cost the same for your first 4 clients each month.',
+  },
+  /** Heading for what the management fee includes (solution.groups), the same on both plans */
+  includedLabel: 'What’s included with both plans',
+  /** The words beside the heading that open and close the list */
+  includedToggle: { show: 'Show all', hide: 'Hide' },
   /** The management fee, the same on both services, and what it covers */
   management: {
-    label: 'One management fee, both plans',
-    price: 'CAD 999',
-    text: 'per month + GST',
-    parts: [
-      { price: '$ 250', label: 'CRM' },
-      { price: '$ 250', label: 'Operations' },
-      {
-        price: '$ 499',
-        label: 'Client manager, scheduling, and personal follow-up',
-      },
-    ],
+    label: 'One management fee, both plans.',
+    /** Follows the label on the same line, on the same line */
     promise: 'We chase the client so you never have to.',
+    price: '$1,500',
+    text: 'per month + GST',
   },
   plans: [
     {
       id: 'flex',
-      kicker: 'Pay as you go',
-      name: `${brand} Flex`,
-      price: 'CAD 750',
+      name: 'Flex',
+      prices: [{ label: 'per client, for every client', figure: '$750' }],
       tax: '+ GST',
-      per: 'per client, billed only after you’ve met with them',
-      promise: 'You choose how many clients you take on',
+      terms: [
+        { label: 'Contract', value: '6 months', icon: FileText },
+        { label: 'Monthly clients', value: 'You choose', icon: Users },
+        {
+          label: 'Billed',
+          value: 'After each meeting',
+          icon: Receipt,
+        },
+      ],
     },
     {
       id: 'premium',
-      kicker: 'Flat rate',
-      name: `${brand} Premium Advisor`,
-      price: 'CAD 4,000',
+      name: 'Premium Flex',
+      prices: [
+        {
+          label: 'per client, from the 5th client per month',
+          figure: '$500',
+        },
+      ],
       tax: '+ GST',
-      per: 'per month for ongoing client appointments, with no per-client fees',
-      promise: 'Minimum 6 clients, no maximum',
-      promiseNote: '*Based on client acquisition and rotation',
-      total:
-        'CAD 4,999 per month all-in, plus GST. Founding rate, first 20 advisors only.',
-      inherits: 'flex',
+      terms: [
+        {
+          label: 'Contract',
+          value: '1 or 2 years',
+          icon: FileText,
+          highlight: true,
+        },
+        {
+          label: 'Monthly clients',
+          value: 'You choose, no cap',
+          icon: Users,
+          highlight: true,
+        },
+        {
+          label: 'Billed',
+          value: 'After each meeting',
+          icon: Receipt,
+          highlight: true,
+        },
+      ],
+      offer: {
+        label: 'Founding offer',
+        badge: 'First 20 advisors only',
+        deals: [
+          { value: '1 month free', when: 'on a 1-year contract' },
+          { value: '3 months free', when: 'on a 2-year contract' },
+        ],
+        note: 'No management fee and no per-client fees in a free month.',
+        price: {
+          figure: '$750',
+          label: 'per client, for clients 1 to 4 each month',
+        },
+      },
       featured: true,
     },
   ] satisfies FeePlan[],
@@ -520,10 +587,10 @@ export const who = {
       'Your expertise. Our system. One integrated approach.',
     ],
     founding: {
-      title: `${brand} Premium Advisor Spots: Limited Availability`,
-      body: `The first 20 advisors to enrol lock in the ${brand} Premium Advisor rate for the life of their contract. Once all 20 are filled, new enrolments pay standard rates. These spots will not be re-offered once filled. ${brand} reserves the right to close ${brand} Premium Advisor enrolment at any time.`,
+      title: `${brand} Premium Flex Founding Offer: Limited Availability`,
+      body: `The first 20 advisors to enrol in ${brand} Premium Flex get free months. That’s 1 month free on a 1-year contract, or 3 months free on a 2-year contract. A free month means no management fee and no per-client fees that month. Only 20 spots are available at this deal. There is no offer on ${brand} Flex.`,
       spots: 20,
-      spotsLabel: [`${brand} Premium Advisor`, 'Spots Available'],
+      spotsLabel: [`${brand} Premium Flex`, 'Founding Spots Available'],
     },
   },
 }
@@ -531,7 +598,7 @@ export const who = {
 export const testimonials = {
   eyebrow: 'Trusted By Advisors',
   heading: ['What Our Advisors', 'Say'],
-  placeholder: `Advisor testimonials and case studies coming soon. ${brand} is currently onboarding its first ${brand} Premium Advisors. If you’re interested in securing one of the 20 available spots, apply below.`,
+  placeholder: `Advisor testimonials and case studies coming soon. ${brand} is currently onboarding its first ${brand} Premium Flex advisors. If you’re interested in securing one of the 20 founding spots, apply below.`,
 }
 
 export const finalCta = {

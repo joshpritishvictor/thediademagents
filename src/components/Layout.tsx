@@ -109,7 +109,7 @@ export default function Layout() {
     <div className="flex min-h-screen flex-col">
       <a
         href="#main"
-        className="sr-only z-[70] bg-gold-500 px-4 py-2 text-xs font-bold tracking-[0.2em] text-brand-950 uppercase focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+        className="sr-only z-[70] bg-gold-500 px-4 py-2 text-xs font-bold text-brand-950 focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
       >
         Skip to content
       </a>

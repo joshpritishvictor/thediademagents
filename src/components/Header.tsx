@@ -111,17 +111,14 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [menuOpen])
 
-  // Every page opens on a dark hero: the bar starts as a hairline and becomes solid navy once scrolled
-  // Every page but the light ones opens on a dark hero: the bar starts as a hairline and becomes solid navy once scrolled
+  // Every page but the light ones opens on a dark hero: the bar starts transparent, with no line under it, and becomes solid navy once scrolled (fully opaque, so whatever passes beneath never tints it)
   const solid = scrolled || menuOpen || solidHeaderPaths.includes(pathname)
 
   return (
     <header
       ref={headerRef}
-      className={`fixed inset-x-0 top-0 z-50 border-b text-on-dark transition-[background-color,border-color,box-shadow] duration-500 ease-out-expo ${
-        solid
-          ? 'border-gold-500/25 bg-brand-950/95 shadow-[0_10px_40px_-20px_rgb(0_0_0/0.6)] backdrop-blur-md'
-          : 'border-on-dark/10 bg-transparent'
+      className={`fixed inset-x-0 top-0 z-50 text-on-dark transition-[background-color] duration-500 ease-out-expo ${
+        solid ? 'bg-brand-950' : 'bg-transparent'
       }`}
     >
       <div className="relative container-page flex h-[4.25rem] items-center justify-between gap-4 md:h-[4.5rem] lg:gap-6">
@@ -143,7 +140,7 @@ export default function Header() {
                 to={to}
                 aria-current={active ? 'location' : undefined}
                 onClick={() => setMenuOpen(false)}
-                className={`relative py-2 font-sans text-[0.66rem] font-bold tracking-[0.2em] uppercase transition-colors ${
+                className={`relative py-2 font-display text-sm font-semibold transition-colors ${
                   active
                     ? 'text-gold-400'
                     : 'text-on-dark/65 hover:text-on-dark'

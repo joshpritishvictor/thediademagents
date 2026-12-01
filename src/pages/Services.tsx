@@ -3,7 +3,6 @@ import FeePanels from '../components/FeePanels'
 import Seo from '../components/Seo'
 import { pricing } from '../content/advisors'
 import { site } from '../content/site'
-import { easeOutExpo } from '../lib/motion'
 
 /** The two services and what each costs, fee by fee */
 export default function Services() {
@@ -37,27 +36,20 @@ export default function Services() {
       />
 
       {/* The page opens with this section, like Our Process, so its top padding clears the fixed header */}
-      <section className="bg-surface pt-24 pb-20 md:pt-28 md:pb-24">
+      <section className="page-top bg-surface pb-20 md:pb-24">
         <div className="container-page">
           <m.p
-            className="eyebrow"
+            className="eyebrow-page"
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
             {pricing.eyebrow}
           </m.p>
-          <m.h1
-            className="mt-6 display-page text-brand-950 lg:whitespace-nowrap"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.1, ease: easeOutExpo }}
-          >
-            {pricing.heading[0]}{' '}
-            <em className="accent">{pricing.heading[1]}</em>
-          </m.h1>
-          <div className="mt-8 lg:mt-10">
-            <FeePanels delay={0.45} />
+          {/* The page title, for search engines and screen readers; the cards below say the rest */}
+          <h1 className="sr-only">{pricing.heading.join(' ')}</h1>
+          <div className="mt-4">
+            <FeePanels />
           </div>
         </div>
       </section>

@@ -38,24 +38,32 @@ export const team = {
   /** "The Heart of The Diadem Family": why the network exists (About Us, under the founders) */
   story: {
     eyebrow: `The Heart of ${site.name}`,
-    /** The page title; the second sentence is set in gold italic */
-    heading: ['You built the expertise.', 'We bring the clients.'] as [string, string],
-    /** One card each; the title is a short label above the paragraph */
+    /** The page title; the second sentence is set in gold */
+    heading: ['You built the expertise.', 'We bring the clients.'] as [
+      string,
+      string,
+    ],
+    /** One row each: the title, a one-line lead to scan, then the full paragraph that opens beneath it */
     points: [
       {
         title: 'Less chasing',
+        lead: 'We take prospecting and first-meeting chasing off your plate.',
         body: `We know how much of a professional’s week can disappear into prospecting, chasing replies and trying to get a first meeting on the calendar. We created ${site.name} to take that work off your plate and make the introduction itself more valuable.`,
       },
       {
         title: 'Introductions with context',
+        lead: 'You know what the owner wants to discuss before you meet.',
         body: 'Our team speaks with Alberta business owners about the decisions ahead of them. One owner may be preparing to expand. Another may be wondering how to pass the company to their children. When your expertise fits, we coordinate the meeting and make sure you know what the owner wants to discuss before you sit down together.',
       },
       {
         title: 'Independent, never alone',
+        lead: 'Your clients and your practice, with a trusted circle behind you.',
         body: 'That’s where the Family comes in. You keep your independence and build your own client relationships, with a circle of professionals you can turn to when a client asks,',
-        /** Shown as a gold pull-quote, finishing the sentence above */
+        /** Shown in gold, straight after the sentence it finishes */
         quote: '“Who do you trust to help me with this?”',
       },
     ],
+    /** The toggle at the end of each row */
+    more: { show: 'Read more', hide: 'Show less' },
   },
 }

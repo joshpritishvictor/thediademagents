@@ -60,9 +60,9 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
                 <tr key={feature} className="border-t border-ink/15">
                   <th
                     scope="row"
-                    className="py-4 pr-6 text-left font-sans text-[0.95rem] font-medium text-brand-950"
+                    className="py-4 pr-6 text-left font-display text-[0.95rem] font-medium text-brand-950"
                   >
-                    <span className="mr-4 font-display text-sm text-gold-600 italic">
+                    <span className="mr-4 font-display text-sm text-gold-600">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     {feature}
@@ -92,7 +92,7 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
                 </tr>
               ))}
               <tr className="border-t border-ink/15">
-                <td className="py-6 pr-6 font-sans text-xs text-ink/55">
+                <td className="py-6 pr-6 font-display text-xs text-ink/55">
                   {pricing.plans[0].footnote}
                 </td>
                 {pricing.plans.map((plan) => (
@@ -147,7 +147,7 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
         </div>
 
         <Reveal delay={0.2}>
-          <p className="mx-auto mt-10 max-w-4xl border-t border-ink/15 pt-6 font-sans text-xs leading-relaxed text-ink/50">
+          <p className="mx-auto mt-10 max-w-4xl border-t border-ink/15 pt-6 font-display text-xs leading-relaxed text-ink/50">
             {pricing.disclaimer}
           </p>
         </Reveal>
@@ -161,7 +161,7 @@ function PlanHeader({ plan }: { plan: Plan }) {
   return (
     <div>
       {plan.badge ? (
-        <span className="mb-4 inline-block bg-gold-500 px-2.5 py-1 font-sans text-[0.6rem] font-bold tracking-[0.2em] text-brand-950 uppercase">
+        <span className="mb-4 inline-block bg-gold-500 px-2.5 py-1 font-display text-[0.8rem] font-bold text-brand-950">
           {plan.badge}
         </span>
       ) : (
@@ -175,7 +175,7 @@ function PlanHeader({ plan }: { plan: Plan }) {
         {plan.name}
       </h3>
       <p
-        className={`mt-1 font-display text-sm italic ${dark ? 'text-on-dark/60' : 'text-ink/55'}`}
+        className={`mt-1 font-display text-sm ${dark ? 'text-on-dark/60' : 'text-ink/55'}`}
       >
         {plan.tagline}
       </p>
@@ -185,12 +185,12 @@ function PlanHeader({ plan }: { plan: Plan }) {
         {plan.price}
       </p>
       <p
-        className={`mt-1 font-sans text-xs ${dark ? 'text-on-dark/60' : 'text-ink/55'}`}
+        className={`mt-1 font-display text-xs ${dark ? 'text-on-dark/60' : 'text-ink/55'}`}
       >
         {plan.period}
       </p>
       <p
-        className={`mt-2 font-sans text-xs font-semibold ${dark ? 'text-gold-300' : 'text-gold-600'}`}
+        className={`mt-2 font-display text-xs font-semibold ${dark ? 'text-gold-400' : 'text-gold-600'}`}
       >
         {plan.note}
       </p>

@@ -59,11 +59,11 @@ function Steps() {
 
   // The page opens with this section, so its top padding clears the fixed header
   return (
-    <section className="overflow-x-clip bg-surface pt-24 pb-24 md:pt-28 md:pb-32">
+    <section className="page-top overflow-x-clip bg-surface pb-24 md:pb-32">
       <div className="container-page">
         {/* Page title, in the same eyebrow + display-page pattern as the other inner pages */}
         <m.p
-          className="eyebrow"
+          className="eyebrow-page"
           initial={{ opacity: 0, x: -16 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
@@ -71,7 +71,7 @@ function Steps() {
           {solution.eyebrow}
         </m.p>
         <m.h1
-          className="mt-6 display-page text-brand-950"
+          className="mt-3 display-page text-brand-950"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.1, ease: easeOutExpo }}
@@ -80,7 +80,7 @@ function Steps() {
           <em className="accent">to professional meeting.</em>
         </m.h1>
 
-        <div ref={track} className="relative mt-10 lg:mt-12">
+        <div ref={track} className="relative mt-8">
           {/* The line between the first and last markers (down the left on small screens) and its gold fill */}
           <div
             ref={lineBox}
@@ -117,7 +117,7 @@ function Steps() {
                     aria-hidden="true"
                   >
                     <m.span
-                      className="relative grid size-10 place-items-center rounded-full border-2 border-gold-500 bg-surface font-display text-sm text-brand-950 italic"
+                      className="relative grid size-10 place-items-center rounded-full border-2 border-gold-500 bg-surface font-display text-sm text-brand-950"
                       initial={{ scale: 0.6, opacity: 0 }}
                       {...reveal({ scale: 1, opacity: 1 }, '-40% 0px -40% 0px')}
                       transition={{ duration: 0.5, ease: easeOutExpo }}
@@ -153,20 +153,13 @@ function Steps() {
                     />
                   </div>
 
-                  {/* The card slides in from its own side: left cards from the left, right cards from the right */}
+                  {/* The card, on its own side of the timeline */}
                   <m.article
                     className={`panel relative w-full p-6 md:p-8 lg:max-w-lg ${
                       left
                         ? 'lg:col-start-1 lg:justify-self-end'
                         : 'lg:col-start-3'
                     } lg:row-start-1`}
-                    initial={{ opacity: 0, x: left ? -72 : 72 }}
-                    {...reveal({ opacity: 1, x: 0 }, '-80px')}
-                    transition={{
-                      duration: 0.9,
-                      delay: 0.2,
-                      ease: easeOutExpo,
-                    }}
                   >
                     <h3 className="font-display text-xl text-brand-950 md:text-2xl">
                       {title}

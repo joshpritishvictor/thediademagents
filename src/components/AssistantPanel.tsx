@@ -98,6 +98,27 @@ export default function AssistantPanel({
     if (open) input.current?.focus()
   }, [open])
 
+  // Below the sm breakpoint the panel covers the screen: while it is open, the
+  // page behind it must not scroll (a swipe on the panel, or past the end of
+  // the conversation, would otherwise move the page underneath). Larger
+  // screens show the panel as a corner window, so the page stays scrollable.
+  useEffect(() => {
+    if (!open) return
+    const small = window.matchMedia('(max-width: 39.99rem)')
+    const root = document.documentElement
+    const apply = () => {
+      root.style.overflow = small.matches ? 'hidden' : ''
+      root.style.overscrollBehavior = small.matches ? 'none' : ''
+    }
+    apply()
+    small.addEventListener('change', apply)
+    return () => {
+      small.removeEventListener('change', apply)
+      root.style.overflow = ''
+      root.style.overscrollBehavior = ''
+    }
+  }, [open])
+
   // Stop any answer still arriving if the panel goes away
   useEffect(() => () => request.current?.abort(), [])
 
@@ -267,7 +288,7 @@ export default function AssistantPanel({
     >
       <header className="relative flex items-center gap-2.5 bg-brand-950 px-4 py-2.5 text-on-dark">
         <span
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-500/70 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gold-500/40"
           aria-hidden="true"
         />
         <AssistantIcon className="size-8" />
@@ -345,7 +366,7 @@ export default function AssistantPanel({
               .slice(lastQuestion)
               .map((message, i) => renderMessage(message, lastQuestion + i))}
             {waiting && (
-              <p className="text-[0.82rem] text-ink-muted italic">
+              <p className="text-[0.82rem] text-ink-muted">
                 {assistant.thinking}
               </p>
             )}
@@ -444,7 +465,7 @@ function Bubble({
     <div
       className={`${wide ? 'w-full' : 'max-w-[92%]'} rounded-xl rounded-bl-sm border px-4 py-2.5 text-left ${
         notice
-          ? 'border-gold-500/40 bg-gold-300/20 text-ink-muted italic'
+          ? 'border-gold-500/40 bg-gold-300/20 text-ink-muted'
           : 'border-ink/10 bg-card text-ink'
       }`}
     >

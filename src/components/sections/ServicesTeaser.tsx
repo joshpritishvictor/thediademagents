@@ -10,10 +10,7 @@ const PREVIEW_FEATURES = 3
 /** The two services at a glance; the full comparison lives on the Services page */
 export default function ServicesTeaser() {
   return (
-    <section
-      id="services"
-      className="flex flex-col bg-surface"
-    >
+    <section id="services" className="flex flex-col bg-surface">
       <div className="container-page my-auto py-16 lg:py-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-4">
@@ -40,7 +37,7 @@ export default function ServicesTeaser() {
                   className={`flex h-full flex-col p-7 ${plan.featured ? 'panel-dark text-on-dark' : 'panel'}`}
                 >
                   {plan.badge && (
-                    <span className="mb-4 inline-block self-start bg-gold-500 px-2.5 py-1 font-sans text-[0.6rem] font-bold tracking-[0.2em] text-brand-950 uppercase">
+                    <span className="mb-4 inline-block self-start bg-gold-500 px-2.5 py-1 font-display text-[0.8rem] font-bold text-brand-950">
                       {plan.badge}
                     </span>
                   )}
@@ -55,7 +52,7 @@ export default function ServicesTeaser() {
                     {plan.name}
                   </h3>
                   <p
-                    className={`mt-1 font-display text-sm italic ${plan.featured ? 'text-on-dark/60' : 'text-ink/55'}`}
+                    className={`mt-1 font-display text-sm ${plan.featured ? 'text-on-dark/60' : 'text-ink/55'}`}
                   >
                     {plan.tagline}
                   </p>
@@ -65,7 +62,7 @@ export default function ServicesTeaser() {
                     {plan.price}
                   </p>
                   <p
-                    className={`mt-1 font-sans text-xs ${plan.featured ? 'text-on-dark/60' : 'text-ink/55'}`}
+                    className={`mt-1 font-display text-xs ${plan.featured ? 'text-on-dark/60' : 'text-ink/55'}`}
                   >
                     {plan.period}
                   </p>
@@ -90,7 +87,7 @@ export default function ServicesTeaser() {
                   </ul>
                   <Link
                     to="/services/"
-                    className={`mt-auto inline-flex items-center gap-2 pt-6 font-sans text-[0.72rem] font-bold tracking-[0.18em] uppercase transition-colors ${
+                    className={`mt-auto inline-flex items-center gap-2 pt-6 font-display text-[0.8rem] font-bold transition-colors ${
                       plan.featured
                         ? 'text-gold-400 hover:text-gold-300'
                         : 'text-brand-950 hover:text-gold-600'

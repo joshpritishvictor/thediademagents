@@ -28,7 +28,6 @@ export default function OrbitMark({
 
   return (
     <div className={`relative aspect-square ${className}`}>
-      <div className="halo" aria-hidden="true" />
       <LottieScene
         src="/animations/one-table.json"
         label={`One table with the ${site.shortName} mark at its centre`}

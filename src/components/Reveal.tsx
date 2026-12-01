@@ -1,36 +1,19 @@
-import { m } from 'motion/react'
 import type { ReactNode } from 'react'
-import { fadeUp, revealTransition, stagger } from '../lib/motion'
 
 type RevealProps = {
   children: ReactNode
   className?: string
+  /** Kept so existing callers still type-check; content now shows at once */
   delay?: number
-  /** Animate <RevealItem> children one after another */
   staggerChildren?: number
 }
 
-/** Fades content up the first time it scrolls into view */
-export default function Reveal({
-  children,
-  className,
-  delay = 0,
-  staggerChildren,
-}: RevealProps) {
-  const isStagger = staggerChildren !== undefined
-
-  return (
-    <m.div
-      className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-80px' }}
-      variants={isStagger ? stagger(staggerChildren, delay) : fadeUp}
-      transition={isStagger ? undefined : { ...revealTransition, delay }}
-    >
-      {children}
-    </m.div>
-  )
+/**
+ * A plain wrapper. Content used to fade up as it scrolled into view; it now
+ * shows at once, so only the page titles animate in.
+ */
+export default function Reveal({ children, className }: RevealProps) {
+  return <div className={className}>{children}</div>
 }
 
 export function RevealItem({
@@ -40,9 +23,5 @@ export function RevealItem({
   children: ReactNode
   className?: string
 }) {
-  return (
-    <m.div className={className} variants={fadeUp}>
-      {children}
-    </m.div>
-  )
+  return <div className={className}>{children}</div>
 }
