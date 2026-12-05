@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { assistant } from '../content/assistant'
 import AssistantIcon from './AssistantIcon'
 
@@ -12,6 +12,18 @@ export default function Assistant() {
   // Stays mounted once opened, so closing it keeps the conversation (and any answer still arriving)
   const [mounted, setMounted] = useState(false)
   const launcher = useRef<HTMLButtonElement>(null)
+
+  // A chat handed to the team survives a reload: mount the panel so it keeps
+  // checking for the team's replies (it opens when one arrives)
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem('assistant-live'))
+        window.setTimeout(() => setMounted(true), 0)
+    } catch {
+      // Storage blocked
+    }
+  }, [])
+  const showReply = useCallback(() => setOpen(true), [])
 
   function close() {
     setOpen(false)
@@ -55,7 +67,7 @@ export default function Assistant() {
 
       {mounted && (
         <Suspense fallback={null}>
-          <AssistantPanel open={open} onClose={close} />
+          <AssistantPanel open={open} onClose={close} onTeamReply={showReply} />
         </Suspense>
       )}
     </>
