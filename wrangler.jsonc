@@ -1,7 +1,18 @@
 {
   // Cloudflare Pages project settings. The dashboard build uses `npm run build`
   // and publishes dist/; functions/ is picked up automatically as Pages Functions.
+  // Bindings are managed here (the dashboard shows them read-only); secrets such as
+  // GHL_API_TOKEN and GHL_APP_CLIENT_SECRET stay in the dashboard.
   "name": "thediademagents",
   "compatibility_date": "2026-10-01",
   "pages_build_output_dir": "dist",
+  // Live chat: OAuth tokens of the "Diadem Advisors Chat" GoHighLevel app
+  // (functions/api/chat-connect.ts). KV namespace "crest-chat".
+  "kv_namespaces": [
+    { "binding": "CHAT_KV", "id": "a450c7add2114b5297d6de2281defd2b" },
+  ],
+  "vars": {
+    // "Website chat" conversation provider of that app (functions/api/live.ts)
+    "GHL_CHAT_PROVIDER_ID": "6b1395906256b5090eb85662",
+  },
 }

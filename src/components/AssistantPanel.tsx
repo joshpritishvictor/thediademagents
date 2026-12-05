@@ -2,6 +2,7 @@ import {
   ArrowUp,
   ChevronRight,
   ClipboardPen,
+  Headset,
   RotateCcw,
   Square,
   X,
@@ -23,6 +24,8 @@ type Message = {
   content: string
   /** A notice from the site (not the model); never sent back to the server */
   notice?: boolean
+  /** A reply from the team in GoHighLevel (live chat); never sent to the model */
+  team?: boolean
 }
 
 /** One line of the server's response stream (functions/api/assistant.ts) */
@@ -31,9 +34,50 @@ type StreamEvent =
   | { type: 'done'; truncated?: boolean }
   /** An application from the chat was saved to the CRM */
   | { type: 'applied' }
+  /** The chat was handed to the team; messages now go to /api/live */
+  | { type: 'live'; session: string }
   | { type: 'error'; code: keyof typeof assistant.errors }
 
 const STORAGE_KEY = 'assistant-conversation'
+export const LIVE_STORAGE_KEY = 'assistant-live'
+
+/** A chat handed to the team (functions/api/live.ts) */
+type Live = {
+  session: string
+  /** When it was handed over (ms) */
+  started: number
+  /** Replies newer than this haven't been shown yet (ms) */
+  since: number
+  /** Team replies already shown, so none appears twice */
+  seen: string[]
+}
+
+function loadLive(): Live | null {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(LIVE_STORAGE_KEY) ?? 'null')
+    return saved?.session ? saved : null
+  } catch {
+    return null
+  }
+}
+function saveLive(live: Live | null) {
+  try {
+    if (live) sessionStorage.setItem(LIVE_STORAGE_KEY, JSON.stringify(live))
+    else sessionStorage.removeItem(LIVE_STORAGE_KEY)
+  } catch {
+    // Storage blocked: live chat just won't survive a reload
+  }
+}
+
+async function callLive(body: object) {
+  const response = await fetch(assistant.live.endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (!response.ok) throw new Error(`Live chat: ${response.status}`)
+  return response.json()
+}
 
 // Kept for the browser tab only, so a reload doesn't lose the conversation
 function loadConversation(): Message[] {
@@ -61,14 +105,18 @@ const suggestionsFor = (pathname: string) =>
 export default function AssistantPanel({
   open,
   onClose,
+  onTeamReply,
 }: {
   open: boolean
   onClose: () => void
+  /** A team reply arrived (opens the panel if it was closed) */
+  onTeamReply: () => void
 }) {
   const { pathname } = useLocation()
   const [messages, setMessages] = useState<Message[]>(loadConversation)
   const [draft, setDraft] = useState('')
   const [busy, setBusy] = useState(false)
+  const [live, setLive] = useState<Live | null>(loadLive)
   const request = useRef<AbortController | null>(null)
   const log = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLTextAreaElement>(null)
@@ -119,6 +167,68 @@ export default function AssistantPanel({
     }
   }, [open])
 
+  useEffect(() => saveLive(live), [live])
+
+  // Live chat: fetch the team's replies from GoHighLevel every few seconds
+  const liveSession = live?.session
+  useEffect(() => {
+    if (!liveSession) return
+    let timer = 0
+    let stopped = false
+    const poll = async () => {
+      const current = loadLive()
+      if (!current || current.session !== liveSession) return
+      try {
+        const { replies = [] } = (await callLive({
+          action: 'poll',
+          session: liveSession,
+          since: current.since,
+        })) as { replies?: { id: string; text: string; at: number }[] }
+        const fresh = replies.filter((r) => !current.seen.includes(r.id))
+        if (fresh.length && !stopped) {
+          setMessages((m) => [
+            ...m,
+            ...fresh.map((r) => ({
+              role: 'assistant' as const,
+              content: r.text,
+              team: true,
+            })),
+          ])
+          setLive({
+            ...current,
+            since: Math.max(current.since, ...fresh.map((r) => r.at)),
+            seen: [...current.seen, ...fresh.map((r) => r.id)].slice(-200),
+          })
+          onTeamReply()
+        }
+      } catch (error) {
+        // An expired or forged session won't recover; end live chat
+        if (String(error).includes('401') && !stopped) {
+          setLive(null)
+          return
+        }
+      }
+      const quiet = Date.now() - current.started
+      if (
+        !stopped &&
+        !current.seen.length &&
+        quiet > assistant.live.noReplyAfterMs &&
+        quiet < assistant.live.noReplyAfterMs + assistant.live.pollMs
+      )
+        setMessages((m) => [
+          ...m,
+          { role: 'assistant', content: assistant.live.noReply, notice: true },
+        ])
+      if (!stopped && quiet < assistant.live.stopAfterMs)
+        timer = window.setTimeout(poll, assistant.live.pollMs)
+    }
+    timer = window.setTimeout(poll, assistant.live.pollMs)
+    return () => {
+      stopped = true
+      window.clearTimeout(timer)
+    }
+  }, [liveSession, onTeamReply])
+
   // Stop any answer still arriving if the panel goes away
   useEffect(() => () => request.current?.abort(), [])
 
@@ -144,8 +254,19 @@ export default function AssistantPanel({
     if (!text || busy) return
     setDraft('')
 
+    // Handed to the team: the message goes into their GoHighLevel conversation
+    if (live) {
+      setMessages((current) => [...current, { role: 'user', content: text }])
+      try {
+        await callLive({ action: 'send', session: live.session, text })
+      } catch {
+        notify(assistant.live.sendFailed)
+      }
+      return
+    }
+
     const history = [
-      ...messages.filter((m) => !m.notice),
+      ...messages.filter((m) => !m.notice && !m.team),
       { role: 'user' as const, content: text },
     ]
     setMessages((current) => [
@@ -192,6 +313,15 @@ export default function AssistantPanel({
           updateLast((m) => ({ ...m, content: m.content + event.text }))
         } else if (event.type === 'applied') {
           applied = true
+        } else if (event.type === 'live') {
+          const now = Date.now()
+          // Replies from a minute back, in case the team was already typing
+          setLive({
+            session: event.session,
+            started: now,
+            since: now - 60_000,
+            seen: [],
+          })
         } else if (event.type === 'done') {
           finished = true
           if (event.truncated) notify(assistant.errors.truncated)
@@ -232,6 +362,7 @@ export default function AssistantPanel({
 
   function restart() {
     request.current?.abort()
+    setLive(null)
     setMessages([])
     setDraft('')
     input.current?.focus()
@@ -266,8 +397,10 @@ export default function AssistantPanel({
     message.role === 'assistant' && !message.content ? null : (
       // data-turn: where the view scrolls to when this is the latest question
       <div key={i} data-turn={i}>
-        <Bubble role={message.role} notice={message.notice}>
-          {message.role === 'assistant' && !message.notice ? (
+        <Bubble role={message.role} notice={message.notice} team={message.team}>
+          {message.team ? (
+            message.content
+          ) : message.role === 'assistant' && !message.notice ? (
             <Markdown text={message.content} onLink={onLink} />
           ) : (
             message.content
@@ -292,9 +425,20 @@ export default function AssistantPanel({
           aria-hidden="true"
         />
         <AssistantIcon className="size-8" />
-        <h2 className="min-w-0 flex-1 truncate font-display text-base">
-          {assistant.launcher}
-        </h2>
+        <div className="min-w-0 flex-1">
+          <h2 className="truncate font-display text-base">
+            {assistant.launcher}
+          </h2>
+          {live && (
+            <p className="flex items-center gap-1.5 text-[0.72rem] text-gold-300">
+              <span
+                className="size-1.5 rounded-full bg-gold-400"
+                aria-hidden="true"
+              />
+              {assistant.live.status}
+            </p>
+          )}
+        </div>
         {messages.length > 0 && (
           <IconButton label={assistant.restart} onClick={restart}>
             <RotateCcw className="size-4" aria-hidden="true" />
@@ -335,6 +479,19 @@ export default function AssistantPanel({
                   className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => ask(assistant.live.prompt)}
+                className="flex w-full items-center gap-2 rounded-lg border border-gold-500/40 bg-card px-3 py-2 text-left text-[0.85rem] font-semibold text-brand-950 transition-colors hover:border-gold-500 hover:bg-gold-300/40"
+              >
+                <Headset
+                  className="size-4 shrink-0 text-gold-600"
+                  aria-hidden="true"
+                />
+                {assistant.live.action}
               </button>
             </li>
             {suggestionsFor(pathname).map((question) => (
@@ -443,10 +600,13 @@ function IconButton({
 function Bubble({
   role,
   notice,
+  team,
   wide = false,
   children,
 }: {
   role: Message['role']
+  /** A reply from a person on the team (live chat) */
+  team?: boolean
   /** Full width, lining up with the boxes under it (the intro) */
   wide?: boolean
   notice?: boolean
@@ -458,6 +618,17 @@ function Bubble({
         <p className="max-w-[85%] rounded-xl rounded-br-sm bg-brand-900 px-4 py-2.5 whitespace-pre-wrap text-on-dark">
           {children}
         </p>
+      </div>
+    )
+  }
+  if (team) {
+    return (
+      <div className="max-w-[92%] rounded-xl rounded-bl-sm border border-gold-500/60 bg-card px-4 py-2.5 text-left whitespace-pre-wrap text-ink">
+        <p className="mb-1 flex items-center gap-1.5 text-[0.72rem] font-bold tracking-wide text-gold-600 uppercase">
+          <Headset className="size-3.5" aria-hidden="true" />
+          {assistant.live.teamLabel}
+        </p>
+        {children}
       </div>
     )
   }

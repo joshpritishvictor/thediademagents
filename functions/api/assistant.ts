@@ -15,10 +15,17 @@
 // saves it to GoHighLevel with the form's own code (saveApplication in ./apply.ts),
 // so it needs GHL_API_TOKEN and GHL_LOCATION_ID like the form does.
 //
+// Talking to a person: when a visitor asks for one, the assistant collects their name,
+// phone and email and calls connect_to_team, which opens a GoHighLevel conversation with
+// the transcript (startLiveChat in ./live.ts). Replies sent there, by the team or by
+// GoHighLevel's Conversation AI, appear in the chat window.
+//
 // Request:  { messages: [{ role: 'user' | 'assistant', content: string }], page?: string }
 // Response: newline-delimited JSON, one event per line:
 //   { type: 'text', text }              a piece of the answer
 //   { type: 'applied' }                 an application was saved to GoHighLevel
+//   { type: 'live', session }           the chat was handed to the team (see ./live.ts);
+//                                       the chat window talks to /api/live from then on
 //   { type: 'done', truncated? }        the answer is complete
 //   { type: 'error', code }             code: 'busy' | 'unavailable' | 'declined'
 
@@ -31,6 +38,7 @@ import type {
 } from '@anthropic-ai/sdk/resources/beta/messages/messages'
 import { applyOptions } from '../../src/content/applyOptions.ts'
 import { parseSubmission, saveApplication } from './apply.ts'
+import { parseLiveChatDetails, startLiveChat } from './live.ts'
 
 /** Same as KNOWLEDGE_PATH in plugins/assistant-knowledge.ts (kept separate so the Vite plugin isn't bundled into the function) */
 const KNOWLEDGE_PATH = '/assistant-knowledge.txt'
@@ -62,7 +70,7 @@ const KNOWLEDGE_TTL_MS = 5 * 60_000
 
 /** Variables and bindings Cloudflare passes to the function */
 export type Env = {
-  /** The assistant's name, shared with the chat window (default: Aurelia) */
+  /** The assistant's name, shared with the chat window (default: Crest) */
   VITE_ASSISTANT_NAME?: string
   ANTHROPIC_API_KEY?: string
   ASSISTANT_MODEL?: string
@@ -71,6 +79,14 @@ export type Env = {
   GHL_API_TOKEN?: string
   GHL_LOCATION_ID?: string
   GHL_TAGS?: string
+  /** Live chat handoff (functions/api/live.ts) */
+  LIVE_CHAT_SECRET?: string
+  GHL_LIVE_TAGS?: string
+  GHL_CHAT_PROVIDER_ID?: string
+  GHL_CHAT_MESSAGE_TYPE?: string
+  GHL_APP_CLIENT_ID?: string
+  GHL_APP_CLIENT_SECRET?: string
+  CHAT_KV?: import('./chat-connect.ts').KV
   /** Cloudflare Pages static-asset binding; absent in development */
   ASSETS?: { fetch: (request: Request | string) => Promise<Response> }
 }
@@ -105,7 +121,13 @@ Taking an application in the chat:
 - If they want an introduction call first rather than a full application, set intent to "Introduction call".
 - If the tool reports a problem with a detail, ask them to correct it. If saving fails, apologise and point them to the [application form](/apply/) or the team's email.
 - After it succeeds, thank them and say what happens next (from the APPLYING THROUGH THE CHAT section). Don't submit the same application twice. If they want to change something afterwards, collect the change, confirm, and submit again; that updates their details.
-- Only ask for what the application needs. Never ask for licence numbers, ID numbers, or financial or health information.`
+- Only ask for what the application needs. Never ask for licence numbers, ID numbers, or financial or health information.
+
+Connecting the visitor with a person:
+- If the visitor asks for a real person, a human, the team or live chat, or needs help you can't give from <site_content>, offer to connect them with the team right here in the chat.
+- Ask for their full name, the best phone number and their email address (skip any they have already given in this conversation), then call connect_to_team. No summary or confirmation step is needed. Include a one-sentence topic describing what they want help with.
+- If the tool reports a problem with a detail, ask them to correct it. If it fails, apologise and give the team's phone and email from <site_content>.
+- After it succeeds, tell them in one or two sentences that the team has their conversation and will reply right here in this chat, or by phone or email if they leave.`
 
 /** Options written out for the instructions: "A", "B", "C" */
 function list(options: string[]) {
@@ -113,6 +135,68 @@ function list(options: string[]) {
 }
 
 const INTENTS = ['Application', 'Introduction call']
+
+/** The tool the model calls to hand the chat to a person in GoHighLevel */
+const TEAM_TOOL: BetaTool = {
+  name: 'connect_to_team',
+  description:
+    "Hands this chat to the company's team: opens a conversation in their CRM with the chat so far, and the team replies in this chat window. Call once you have the visitor's name, phone and email. Returns whether it worked, or which detail needs correcting.",
+  input_schema: {
+    type: 'object',
+    properties: {
+      name: { type: 'string', description: 'Full name' },
+      phone: { type: 'string' },
+      email: { type: 'string' },
+      topic: {
+        type: 'string',
+        description: 'One sentence: what they want help with',
+      },
+    },
+    required: ['name', 'phone', 'email', 'topic'],
+  },
+}
+
+/** The conversation as the team reads it in GoHighLevel */
+const transcriptOf = (turns: Turn[], name: string) =>
+  turns
+    .map(
+      (turn) => `${turn.role === 'user' ? 'Visitor' : name}: ${turn.content}`,
+    )
+    .join('\n\n')
+
+/** Runs one connect_to_team call; returns the live chat session when it worked */
+async function connectToTeam(
+  call: BetaToolUseBlock,
+  turns: Turn[],
+  name: string,
+  env: Env,
+): Promise<{ result: BetaToolResultBlockParam; session?: string }> {
+  const reply = (content: string, session?: string) => ({
+    result: {
+      type: 'tool_result' as const,
+      tool_use_id: call.id,
+      content,
+      ...(!session && { is_error: true }),
+    },
+    session,
+  })
+  const details = parseLiveChatDetails(
+    (call.input ?? {}) as Record<string, unknown>,
+  )
+  if (typeof details === 'string') return reply(`Not connected: ${details}`)
+  try {
+    const session = await startLiveChat(details, transcriptOf(turns, name), env)
+    return reply(
+      'Connected. The team has the conversation and will reply in this chat.',
+      session,
+    )
+  } catch (error) {
+    console.error('Assistant: live chat handoff failed', error)
+    return reply(
+      "Not connected: the team couldn't be reached. Apologise and give the team's phone and email.",
+    )
+  }
+}
 
 /** The tool the model calls to save a confirmed application to GoHighLevel */
 const APPLY_TOOL: BetaTool = {
@@ -345,6 +429,7 @@ export async function POST(request: Request, env: Env) {
     return json({ error: 'The assistant is unavailable.' }, 503)
   }
 
+  const assistantName = env.VITE_ASSISTANT_NAME?.trim() || 'Crest'
   const model = env.ASSISTANT_MODEL?.trim() || DEFAULT_MODEL
   const effortSetting = env.ASSISTANT_EFFORT?.trim() as
     'low' | 'medium' | 'high'
@@ -356,7 +441,7 @@ export async function POST(request: Request, env: Env) {
     // Identical on every request (until the next deploy), so it is cached
     {
       type: 'text' as const,
-      text: `${instructions(env.VITE_ASSISTANT_NAME?.trim() || 'Aurelia')}\n\n<site_content>\n${knowledge}\n</site_content>`,
+      text: `${instructions(assistantName)}\n\n<site_content>\n${knowledge}\n</site_content>`,
       cache_control: { type: 'ephemeral' as const },
     },
     ...(conversation.page
@@ -368,7 +453,7 @@ export async function POST(request: Request, env: Env) {
         ]
       : []),
   ]
-  const messages: BetaMessageParam[] = conversation.turns
+  const messages: BetaMessageParam[] = [...conversation.turns]
   // One model call; a reply loops while the model uses its tool
   const ask = () =>
     client.beta.messages.stream(
@@ -382,7 +467,7 @@ export async function POST(request: Request, env: Env) {
           fallbacks: 'default' as const,
         }),
         system,
-        tools: [APPLY_TOOL],
+        tools: [APPLY_TOOL, TEAM_TOOL],
         messages,
       },
       { signal: request.signal },
@@ -396,6 +481,7 @@ export async function POST(request: Request, env: Env) {
         controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`))
       let wroteText = false
       let saved = false
+      let connected = false
       try {
         for (let round = 0; round < MAX_ROUNDS; round++) {
           const stream = (current = ask())
@@ -431,6 +517,28 @@ export async function POST(request: Request, env: Env) {
           const results: BetaToolResultBlockParam[] = []
           for (const block of message.content) {
             if (block.type !== 'tool_use') continue
+            if (block.name === TEAM_TOOL.name) {
+              const outcome = connected
+                ? {
+                    result: {
+                      type: 'tool_result' as const,
+                      tool_use_id: block.id,
+                      content: 'Already connected in this reply.',
+                    },
+                  }
+                : await connectToTeam(
+                    block,
+                    conversation.turns,
+                    assistantName,
+                    env,
+                  )
+              results.push(outcome.result)
+              if ('session' in outcome && outcome.session) {
+                connected = true
+                send({ type: 'live', session: outcome.session })
+              }
+              continue
+            }
             if (block.name !== APPLY_TOOL.name || saved) {
               results.push({
                 type: 'tool_result',

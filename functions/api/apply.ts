@@ -113,16 +113,25 @@ export function parseSubmission(body: unknown): Submission | string {
   return data
 }
 
-async function ghl(path: string, token: string, body: object) {
+/**
+ * One GoHighLevel API call. POSTs `body` as JSON, or GETs when body is null.
+ * Conversations endpoints need the older API version (`version`).
+ */
+export async function ghl(
+  path: string,
+  token: string,
+  body: object | null,
+  version = GHL_VERSION,
+) {
   const response = await fetch(`${GHL_API}${path}`, {
-    method: 'POST',
+    method: body ? 'POST' : 'GET',
     headers: {
       Authorization: `Bearer ${token}`,
-      Version: GHL_VERSION,
-      'Content-Type': 'application/json',
+      Version: version,
+      ...(body && { 'Content-Type': 'application/json' }),
       Accept: 'application/json',
     },
-    body: JSON.stringify(body),
+    ...(body && { body: JSON.stringify(body) }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   })
   if (!response.ok) {

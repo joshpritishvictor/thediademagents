@@ -28,7 +28,9 @@ interface ImportMetaEnv {
   readonly VITE_ASSISTANT_ENABLED?: string
   /** Assistant backend that streams answers. Defaults to /api/assistant (functions/api/assistant.ts) */
   readonly VITE_ASSISTANT_ENDPOINT?: string
-  /** Title of the assistant's chat window, e.g. "Aurelia" */
+  /** Where the chat sends messages once handed to the team (default /api/live) */
+  readonly VITE_LIVE_CHAT_ENDPOINT?: string
+  /** Title of the assistant's chat window, e.g. "Crest" */
   readonly VITE_ASSISTANT_NAME?: string
 }
 
