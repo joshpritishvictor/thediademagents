@@ -17,7 +17,7 @@ export const applyOptions = {
     'New to the business owner market',
   ],
   preferredContact: ['Email', 'Phone', 'Video Call'],
-  /** The services, after the brand name (e.g. "Diadem Premium"), plus a "let's talk" choice */
-  interestSuffixes: ['Premium', 'Flex'],
+  /** The services, named as on the pricing table (no brand prefix), plus a "let's talk" choice */
+  interests: ['Premium Flex', 'Flex'],
   interestUndecided: 'Not sure yet, let’s talk',
 }
