@@ -13,7 +13,7 @@ export const applyForm = {
   error: `Something went wrong sending your application. Please try again, or email us at ${site.contact.email}.`,
   consent: `I agree to receive electronic communications (programme updates, advisor resources, service announcements) from ${site.legalName}, operating as ${site.name}. I can withdraw consent anytime via the unsubscribe link.`,
   interests: [
-    ...applyOptions.interestSuffixes.map((service) => `${brand} ${service}`),
+    ...applyOptions.interests,
     applyOptions.interestUndecided,
   ],
   licences: applyOptions.licences,

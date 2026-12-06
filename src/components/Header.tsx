@@ -69,12 +69,15 @@ export default function Header() {
   const { pathname } = useLocation()
   const [menuPath, setMenuPath] = useState(pathname)
   const activeSection = useActiveSection(pathname === '/')
-  const headerRef = useRef<HTMLElement>(null)
+  const barRef = useRef<HTMLDivElement>(null)
 
   // Publish the bar's real height so anchor links and section snapping land
-  // flush beneath it whatever the zoom level or pixel density (see index.css)
+  // flush beneath it whatever the zoom level or pixel density (see index.css).
+  // The bar alone, never the open mobile menu: counting the menu would grow
+  // the page's top padding while it is open, shifting the page, which reads
+  // as a scroll and shuts the menu again
   useEffect(() => {
-    const bar = headerRef.current
+    const bar = barRef.current
     if (!bar) return
     const publish = () => {
       document.documentElement.style.setProperty(
@@ -116,12 +119,14 @@ export default function Header() {
 
   return (
     <header
-      ref={headerRef}
       className={`fixed inset-x-0 top-0 z-50 text-on-dark transition-[background-color] duration-500 ease-out-expo ${
         solid ? 'bg-brand-950' : 'bg-transparent'
       }`}
     >
-      <div className="relative container-page flex h-[4.25rem] items-center justify-between gap-4 md:h-[4.5rem] lg:gap-6">
+      <div
+        ref={barRef}
+        className="relative container-page flex h-[4.25rem] items-center justify-between gap-4 md:h-[4.5rem] lg:gap-6"
+      >
         <Logo light withTag={false} />
 
         {/* Centred on the bar itself, not in the space beside the logo */}
