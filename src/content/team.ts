@@ -43,17 +43,20 @@ export const team = {
       string,
       string,
     ],
-    /** One row each: the title, a one-line lead to scan, then the full paragraph that opens beneath it */
+    /** One row each: the title, then the one-line lead and the full story, shown together as one paragraph */
     points: [
       {
         title: 'Less chasing',
         lead: 'We take prospecting and first-meeting chasing off your plate.',
         body: `We know how much of a professional’s week can disappear into prospecting, chasing replies and trying to get a first meeting on the calendar. We created ${site.name} to take that work off your plate and make the introduction itself more valuable.`,
+        /** Shown in gold, straight after the paragraph */
+        quote: 'What could you do with those hours back?',
       },
       {
         title: 'Introductions with context',
         lead: 'You know what the owner wants to discuss before you meet.',
         body: 'Our team speaks with Alberta business owners about the decisions ahead of them. One owner may be preparing to expand. Another may be wondering how to pass the company to their children. When your expertise fits, we coordinate the meeting and make sure you know what the owner wants to discuss before you sit down together.',
+        quote: 'What if you already knew why they wanted to meet?',
       },
       {
         title: 'Independent, never alone',
@@ -63,7 +66,5 @@ export const team = {
         quote: '“Who do you trust to help me with this?”',
       },
     ],
-    /** The toggle at the end of each row */
-    more: { show: 'Read more', hide: 'Show less' },
   },
 }

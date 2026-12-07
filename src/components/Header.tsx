@@ -65,6 +65,7 @@ function useActiveSection(enabled: boolean) {
 export default function Header() {
   const { scrollY } = useScroll()
   const [scrolled, setScrolled] = useState(false)
+  const [pastHero, setPastHero] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
   const [menuPath, setMenuPath] = useState(pathname)
@@ -99,7 +100,10 @@ export default function Header() {
     setMenuOpen(false)
   }
 
-  useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 24))
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    setScrolled(y > 24)
+    setPastHero(y > window.innerHeight * 0.5)
+  })
 
   // The open menu drops down from the bar while the page stays scrollable
   // beneath it: a scroll of more than a few pixels means the visitor has moved
@@ -113,6 +117,10 @@ export default function Header() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [menuOpen])
+
+  // The home page's opening section has its own Apply button, so the bar's
+  // copy stays away there and fades in once that section is scrolled past
+  const showApply = pathname !== '/' || pastHero
 
   // Every page but the light ones opens on a dark hero: the bar starts transparent, with no line under it, and becomes solid navy once scrolled (fully opaque, so whatever passes beneath never tints it)
   const solid = scrolled || menuOpen || solidHeaderPaths.includes(pathname)
@@ -163,6 +171,16 @@ export default function Header() {
             )
           })}
         </nav>
+
+        {/* Desktop: the call to action at the right end of the bar (phones have it in the menu) */}
+        <Link
+          to={applyLink.to}
+          className={`btn-gold hidden px-4 py-2.5 text-[0.68rem] tracking-[0.14em] whitespace-nowrap lg:inline-flex xl:px-5 xl:text-[0.72rem] ${
+            showApply ? 'opacity-100' : 'invisible opacity-0'
+          }`}
+        >
+          <span>{applyLink.label}</span>
+        </Link>
 
         <button
           type="button"

@@ -26,10 +26,28 @@
   --color-on-dark-muted: var(--on-dark-muted);
 }
 
+/*
+ * Every digit on the site is set in Manrope, whatever face the words around it
+ * use. This face holds only 0-9 (unicode-range) and leads the serif stack
+ * below, so a figure inside serif text (a phone number, a price, "1 or 2
+ * years") picks Manrope while the letters beside it stay in Playfair. No
+ * per-element class is needed, and text typed into fields follows too.
+ */
+@font-face {
+  font-family: 'Manrope Numerals';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range: U+0030-0039;
+}
+
 /* Editorial type pairing: a serif for display, a clean grotesque for everything else */
 @theme {
   --font-display:
-    'Playfair Display Variable', Georgia, 'Times New Roman', serif;
+    'Manrope Numerals', 'Playfair Display Variable', Georgia, 'Times New Roman',
+    serif;
   --font-sans: 'Manrope Variable', system-ui, 'Segoe UI', sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
