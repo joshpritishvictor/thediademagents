@@ -87,17 +87,3 @@ export const cta = {
   exploreFlex: `Explore ${shortName} Flex`,
   introCall: 'Schedule a 20-Minute Introduction Call',
 }
-
-/** Links to the client-facing site */
-export const mainSiteLinks = [
-  { href: `${mainSiteUrl}/`, label: 'Home' },
-  { href: `${mainSiteUrl}/about-us/`, label: 'About' },
-  { href: `${mainSiteUrl}/our-services/`, label: 'For Business Owners' },
-  { href: '/', label: 'For Insurance Advisors', internal: true },
-  { href: `${mainSiteUrl}/contact-us/`, label: 'Contact' },
-]
-
-export const legalLinks = [
-  { href: `${mainSiteUrl}/privacy-policy/`, label: 'Privacy Policy' },
-  { href: `${mainSiteUrl}/terms-conditions/`, label: 'Terms & Conditions' },
-]

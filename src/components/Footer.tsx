@@ -5,8 +5,6 @@ import { finalCta } from '../content/advisors'
 import {
   applyLink,
   cta,
-  legalLinks,
-  mainSiteLinks,
   navLinks,
   site,
 } from '../content/site'
@@ -21,8 +19,8 @@ export default function Footer() {
     <footer className="relative border-t border-gold-500/25 bg-brand-950 text-on-dark">
       {/* Centred in the screen-high footer (see index.css); the legal bar below stays pinned to the foot */}
       <div className="container-page my-auto pt-12 pb-6 md:pt-14 md:pb-8">
-        {/* Brand, then three equal link columns */}
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.25fr)_repeat(3,minmax(0,1fr))] lg:gap-12">
+        {/* Brand, then two equal link columns */}
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.25fr)_repeat(2,minmax(0,1fr))] lg:gap-12">
           {/* Centred on the height of the link columns beside it */}
           <div className="flex items-center justify-center sm:col-span-2 sm:justify-start lg:col-span-1">
             <Link
@@ -47,22 +45,6 @@ export default function Footer() {
                 Apply
               </Link>
             </li>
-          </FooterColumn>
-
-          <FooterColumn title={site.name}>
-            {mainSiteLinks.map(({ href, label, internal }) => (
-              <li key={href}>
-                {internal ? (
-                  <Link to={href} className={linkClass}>
-                    {label}
-                  </Link>
-                ) : (
-                  <a href={href} className={linkClass}>
-                    {label}
-                  </a>
-                )}
-              </li>
-            ))}
           </FooterColumn>
 
           <FooterColumn title="Contact">
@@ -134,13 +116,6 @@ export default function Footer() {
           <p>
             &copy; {new Date().getFullYear()} {site.legalName}
           </p>
-          <div className="flex gap-6">
-            {legalLinks.map(({ href, label }) => (
-              <a key={href} href={href} className="hover:text-gold-400">
-                {label}
-              </a>
-            ))}
-          </div>
         </div>
       </div>
     </footer>

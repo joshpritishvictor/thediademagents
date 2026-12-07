@@ -170,42 +170,31 @@ function Story() {
 
         {/*
           The three points as a ruled list rather than cards. Each row shows its
-          title and one-line lead; the whole row opens to the full paragraph
-          beneath it.
+          title beside one paragraph: the one-line lead, then the full story,
+          always in view (nothing to open). A hovered row lifts off the page
+          a little, onto a card with a soft shadow.
         */}
         <div className="mt-6">
           <ul className="border-t border-ink/15">
             {story.points.map((point, i) => (
-              <li key={point.title} className="border-b border-ink/15">
-                <details className="group">
-                  <summary className="grid cursor-pointer list-none gap-x-6 gap-y-1 py-3 sm:grid-cols-[19rem_minmax(0,1fr)_auto] sm:items-center [&::-webkit-details-marker]:hidden">
-                    <h3 className="flex items-center gap-3 font-display text-xl leading-snug text-brand-950 transition-colors group-hover:text-gold-600">
-                      <StoryIcon index={i} />
-                      {point.title}
-                    </h3>
-                    <span className="text-[1.0625rem] leading-snug text-ink">
-                      {point.lead}
-                    </span>
-                    <span className="font-display text-sm font-semibold whitespace-nowrap text-gold-600">
-                      <span className="group-open:hidden">
-                        {story.more.show}
-                      </span>
-                      <span className="hidden group-open:inline">
-                        {story.more.hide}
-                      </span>
-                    </span>
-                  </summary>
-                  <p className="pb-4 text-[0.95rem] leading-relaxed text-ink-muted sm:ml-[calc(19rem+1.5rem)]">
-                    {point.body}
-                    {/* Any quote finishes the sentence, in gold, on the same line */}
-                    {point.quote && (
-                      <>
-                        {' '}
-                        <span className="text-gold-600">{point.quote}</span>
-                      </>
-                    )}
-                  </p>
-                </details>
+              <li
+                key={point.title}
+                className="group -mx-4 grid gap-x-6 gap-y-2 rounded-lg border-b border-ink/15 px-4 py-4 transition duration-300 ease-out-expo hover:z-10 hover:-translate-y-1 hover:scale-[1.01] hover:border-transparent hover:bg-card hover:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.35)] motion-reduce:transform-none sm:grid-cols-[19rem_minmax(0,1fr)] sm:items-start"
+              >
+                <h3 className="flex items-center gap-3 font-display text-xl leading-snug text-brand-950 transition-colors group-hover:text-gold-600">
+                  <StoryIcon index={i} />
+                  {point.title}
+                </h3>
+                <p className="text-[1.0625rem] leading-relaxed text-ink sm:pt-1.5">
+                  {point.lead} {point.body}
+                  {/* Any quote finishes the sentence, in gold, on the same line */}
+                  {point.quote && (
+                    <>
+                      {' '}
+                      <span className="text-gold-600">{point.quote}</span>
+                    </>
+                  )}
+                </p>
               </li>
             ))}
           </ul>
