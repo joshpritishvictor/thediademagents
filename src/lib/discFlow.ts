@@ -35,6 +35,15 @@ export function discFlowArrivalFrame(stage: number): number {
   return stage * stageFrames + (stage === 0 ? firstArrivalFrames : 0)
 }
 
+/**
+ * Frame by which a stage's circle has finished lighting up (the generator's
+ * light-up runs 45 frames from arrival). A paused player still plays this far,
+ * so a stage picked while the tabs are hovered shows its circle lit.
+ */
+export function discFlowLitFrame(stage: number): number {
+  return discFlowArrivalFrame(stage) + 45
+}
+
 /** Milliseconds after a stage's segment starts until the pulse reaches its circle */
 export function discFlowArrivalMs(stage: number): number {
   return (

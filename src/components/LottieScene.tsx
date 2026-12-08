@@ -16,6 +16,8 @@ type LottieSceneProps = {
   segment?: [number, number]
   /** Hold the current frame of a segment; playing resumes when cleared */
   paused?: boolean
+  /** Frame a paused segment still plays up to before freezing; see <LottiePlayer> */
+  holdAt?: number
 }
 
 /**
@@ -32,6 +34,7 @@ export default function LottieScene({
   loop = true,
   segment,
   paused,
+  holdAt,
 }: LottieSceneProps) {
   const ref = useRef<HTMLDivElement>(null)
   const reduceMotion = useReducedMotion()
@@ -62,6 +65,7 @@ export default function LottieScene({
             loop={loop}
             segment={segment}
             paused={paused}
+            holdAt={holdAt}
             stillAt={reduceMotion ? 0.6 : undefined}
             onReady={() => setReady(true)}
             className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`}

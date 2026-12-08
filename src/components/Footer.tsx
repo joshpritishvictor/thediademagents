@@ -108,15 +108,17 @@ export default function Footer() {
         </div>
 
         <div>
-          <div className="container-page flex flex-wrap items-center justify-center gap-x-3 gap-y-2 pb-5 text-center font-display text-[0.8rem] text-on-dark/45 sm:justify-start sm:text-left">
+          <div className="container-page flex flex-col items-center gap-x-3 gap-y-2 pb-5 text-center font-display text-[0.8rem] text-on-dark/45 sm:flex-row sm:flex-wrap sm:justify-start sm:text-left">
             <p>
               &copy; {new Date().getFullYear()} {site.legalName}
             </p>
-            {/* The legal pages follow the copyright line, a bar between each of the three */}
-            <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+            {/* The legal pages follow the copyright line: one centred row each on small screens, a bar between each of the three from sm up */}
+            <ul className="flex flex-col items-center gap-x-3 gap-y-2 sm:flex-row sm:flex-wrap">
               {legalLinks.map(({ to, label }) => (
                 <li key={to} className="flex items-center gap-x-3">
-                  <span aria-hidden="true">|</span>
+                  <span aria-hidden="true" className="hidden sm:inline">
+                    |
+                  </span>
                   <Link
                     to={to}
                     target="_blank"

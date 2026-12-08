@@ -4,7 +4,7 @@ import {
   type DotLottie,
 } from '@lottiefiles/dotlottie-react'
 import wasmUrl from '@lottiefiles/dotlottie-web/dotlottie-player.wasm?url'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 // Serve the player's WASM from our own build instead of a third-party CDN
 setWasmUrl(wasmUrl)
@@ -24,6 +24,11 @@ type LottiePlayerProps = {
   segment?: [number, number]
   /** Hold the current frame (segments only); playing resumes when cleared */
   paused?: boolean
+  /**
+   * Frame a paused segment still plays up to before it freezes, so a segment
+   * chosen while paused shows its opening beat instead of its bare first frame
+   */
+  holdAt?: number
   onReady?: () => void
 }
 
@@ -39,17 +44,13 @@ export default function LottiePlayer({
   stillAt,
   segment,
   paused = false,
+  holdAt,
   onReady,
 }: LottiePlayerProps) {
   const [player, setPlayer] = useState<DotLottie | null>(null)
   const still = stillAt !== undefined
   const [segStart, segEnd] = segment ?? []
   const segmented = segStart !== undefined && segEnd !== undefined
-  // Read by the segment effect without re-running it when the pause state changes
-  const pausedRef = useRef(paused)
-  useEffect(() => {
-    pausedRef.current = paused
-  }, [paused])
 
   /** Run `fn` once the animation is loaded (now if it already is) */
   const whenLoaded = (p: DotLottie, fn: () => void) => {
@@ -79,20 +80,40 @@ export default function LottiePlayer({
         player.setFrame(segEnd)
       } else {
         player.setFrame(segStart)
-        if (pausedRef.current) player.pause()
-        else player.play()
+        // Pausing, if the page is paused, is left to the effect below
+        player.play()
       }
     })
   }, [player, segmented, segStart, segEnd, still])
 
-  // Freeze mid-segment while the page is paused (e.g. the tabs are hovered), then carry on
+  // Freeze mid-segment while the page is paused (e.g. the tabs are hovered), then carry on.
+  // A segment that starts (or is still starting) while paused first runs on to `holdAt`.
   useEffect(() => {
     if (!player || !segmented || still) return
-    return whenLoaded(player, () => {
-      if (paused) player.pause()
-      else if (!player.isPlaying) player.play()
+    let stopWatching: (() => void) | undefined
+    const stopLoading = whenLoaded(player, () => {
+      if (!paused) {
+        if (!player.isPlaying) player.play()
+        return
+      }
+      if (holdAt === undefined || player.currentFrame >= holdAt) {
+        player.pause()
+        return
+      }
+      const onFrame = ({ currentFrame }: { currentFrame: number }) => {
+        if (currentFrame < holdAt) return
+        player.pause()
+        stopWatching?.()
+      }
+      player.addEventListener('frame', onFrame)
+      stopWatching = () => player.removeEventListener('frame', onFrame)
+      if (!player.isPlaying) player.play()
     })
-  }, [player, segmented, still, paused])
+    return () => {
+      stopLoading?.()
+      stopWatching?.()
+    }
+  }, [player, segmented, still, paused, segStart, holdAt])
 
   return (
     <DotLottieReact

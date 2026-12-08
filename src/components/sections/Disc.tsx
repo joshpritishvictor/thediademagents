@@ -4,6 +4,7 @@ import { disc } from '../../content/advisors'
 import {
   DISC_CYCLE_MS,
   discFlowArrivalMs,
+  discFlowLitFrame,
   discFlowSegment,
 } from '../../lib/discFlow'
 import { easeOutExpo } from '../../lib/motion'
@@ -130,6 +131,7 @@ function StageTabs() {
           className="mx-auto aspect-[5/1] w-full"
           segment={discFlowSegment(active)}
           paused={paused}
+          holdAt={discFlowLitFrame(active)}
         />
       </Reveal>
       <Reveal
