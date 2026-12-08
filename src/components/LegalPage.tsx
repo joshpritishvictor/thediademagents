@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { legalContact, legalLinkClass } from '../content/legal'
-import { site } from '../content/site'
 import Seo from './Seo'
 
 export type LegalSection = { title: string; body: ReactNode }
@@ -31,9 +30,10 @@ export default function LegalPage({
       <section className="page-top bg-surface pb-16 md:pb-20">
         <div className="container-page">
           <div className="mx-auto max-w-3xl">
-            <p className="eyebrow-page">{site.name}</p>
-            <h1 className="mt-3 display-page text-brand-950">{title}</h1>
-            <p className="mt-2 font-display text-sm text-ink/55">
+            <h1 className="font-display text-[1.6rem] leading-[1.2] font-medium text-gold-600">
+              {title}
+            </h1>
+            <p className="mt-2 font-display text-sm text-brand-950">
               Effective {effective}
             </p>
 
