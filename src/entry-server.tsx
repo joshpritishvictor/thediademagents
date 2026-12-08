@@ -31,6 +31,8 @@ export const urls = [
   '/services/',
   '/who-thrives/',
   '/apply/',
+  '/privacy-policy/',
+  '/terms-and-conditions/',
 ]
 
 /** Renders a URL to HTML, waiting for lazy pages to load */

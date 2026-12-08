@@ -32,6 +32,8 @@ export const routes = [
   { path: '/services/', ...page('Services') },
   { path: '/who-thrives/', ...page('WhoThrives') },
   { path: '/apply/', ...page('Apply') },
+  { path: '/privacy-policy/', ...page('PrivacyPolicy') },
+  { path: '/terms-and-conditions/', ...page('Terms') },
   { path: '*', ...page('NotFound') },
 ]
 

@@ -65,6 +65,14 @@ export const solidHeaderPaths = [
   '/who-thrives/',
   '/apply/',
   '/about-us/',
+  '/privacy-policy/',
+  '/terms-and-conditions/',
+]
+
+/** Legal pages, linked from the footer's bottom bar (Privacy Policy first) */
+export const legalLinks = [
+  { to: '/privacy-policy/', label: 'Privacy Policy' },
+  { to: '/terms-and-conditions/', label: 'Terms & Conditions' },
 ]
 
 export const navLinks = [
