@@ -25,7 +25,7 @@ const sections: LegalSection[] = [
   },
   {
     title: 'Text messages',
-    body: `If you agree to receive texts, ${site.name} sends messages about your application, appointments and account. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. We do not share mobile numbers or text opt-in data with third parties for marketing purposes.`,
+    body: `How you opt in: you can agree to receive texts from ${site.legalName}, operating as ${site.name}, by ticking the optional, unticked text-message checkbox on our application form at ${site.url}/apply/, or by giving verbal consent to our Client Relations team, which we record. Consent is not a condition of joining. What we send: messages about your application, appointment confirmations and reminders, meeting links and account matters. We do not send marketing texts. Message frequency varies. Message and data rates may apply. Reply STOP at any time to opt out (we will send one confirmation and then stop), or HELP for help. You can also opt out by contacting us. We keep a record of your consent and opt-out. We do not share mobile numbers or text opt-in data with third parties for marketing purposes.`,
   },
   {
     title: 'Your choices and rights',

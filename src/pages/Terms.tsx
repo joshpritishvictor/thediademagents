@@ -14,7 +14,7 @@ const sections: LegalSection[] = [
   },
   {
     title: 'Eligibility',
-    body: 'You must hold a current licence in good standing for the services you provide and maintain the insurance your regulator requires. Tell us promptly if your licence or coverage changes. We may decline any application.',
+    body: 'You must be at least 18 years old and hold a current licence in good standing for the services you provide and maintain the insurance your regulator requires. Tell us promptly if your licence or coverage changes. We may decline any application.',
   },
   {
     title: 'Client information and confidentiality',
@@ -24,7 +24,8 @@ const sections: LegalSection[] = [
     title: 'Text messages',
     body: (
       <>
-        {site.name} sends text messages about applications, appointments and
+        You must be 18 or older to sign up for texts. {site.name} sends text
+        messages about applications, appointments and
         account matters. Message frequency varies. Message and data rates may
         apply. Reply STOP to opt out or HELP for help, or contact{' '}
         <a href={`mailto:${legalContact.email}`} className={legalLinkClass}>

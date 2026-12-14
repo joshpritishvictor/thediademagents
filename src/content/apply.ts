@@ -12,7 +12,7 @@ export const applyForm = {
   },
   error: `Something went wrong sending your application. Please try again, or email us at ${site.contact.email}.`,
   consent: `I agree to receive electronic communications (programme updates, advisor resources, service announcements) from ${site.legalName}, operating as ${site.name}. I can withdraw consent anytime via the unsubscribe link.`,
-  smsConsent: `I agree to receive text messages from ${site.name} about my application, appointments and account. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of joining.`,
+  smsConsent: `I agree to receive text messages from ${site.legalName}, operating as ${site.name}, about my application, appointments and account. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of joining.`,
   interests: [
     ...applyOptions.interests,
     applyOptions.interestUndecided,
