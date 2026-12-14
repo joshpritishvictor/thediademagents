@@ -28,7 +28,7 @@ const LIMITS = {
 } as const
 
 type Field = keyof typeof LIMITS
-export type Submission = Record<Field, string> & { consent: boolean }
+export type Submission = Record<Field, string> & { consent: boolean; smsConsent: boolean }
 
 /** Where an application came from, shown in GoHighLevel */
 export type ApplicationSource = 'form' | 'assistant'
@@ -104,6 +104,7 @@ export function parseSubmission(body: unknown): Submission | string {
     data[field] = typeof value === 'string' ? value.trim().slice(0, max) : ''
   }
   data.consent = raw.consent === 'yes' || raw.consent === true
+  data.smsConsent = raw.smsConsent === 'yes' || raw.smsConsent === true
 
   if (!data.firstName || !data.lastName) return 'Please enter your name.'
   if (!EMAIL.test(data.email)) return 'Please enter a valid email address.'
@@ -157,6 +158,7 @@ function buildNote(data: Submission, via: ApplicationSource) {
     `Business owner clients: ${data.businessOwnerFocus || '—'}`,
     `Preferred contact method: ${data.preferredContact || '—'}`,
     `Consent to electronic communications: ${data.consent ? 'Yes' : 'No'}`,
+    `Consent to text messages (SMS): ${data.smsConsent ? 'Yes' : 'No'}`,
     `Submitted: ${new Date().toISOString()}`,
   ]
   if (data.message) lines.push('', 'Message:', data.message)
@@ -183,6 +185,7 @@ export async function saveApplication(
     data.interest,
     data.intent,
     data.consent ? 'marketing-consent' : '',
+    data.smsConsent ? 'sms-consent' : '',
   ]
     .map((tag) => tag.trim().toLowerCase())
     .filter((tag) => SAFE_TAG.test(tag))

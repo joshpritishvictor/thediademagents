@@ -7,7 +7,7 @@ import {
   type ReactElement,
   type RefObject,
 } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { applyForm } from '../content/apply'
 import { site } from '../content/site'
 
@@ -181,6 +181,26 @@ export default function ApplyForm() {
             className="consent-box mt-0.5 size-5 shrink-0 cursor-pointer appearance-none border border-brand-950/40 bg-surface transition checked:border-gold-500 checked:bg-gold-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500"
           />
           {applyForm.consent}
+        </label>
+
+        <label className="flex items-start gap-3 font-display text-sm text-ink-muted sm:col-span-2">
+          <input
+            name="smsConsent"
+            type="checkbox"
+            value="yes"
+            className="consent-box mt-0.5 size-5 shrink-0 cursor-pointer appearance-none border border-brand-950/40 bg-surface transition checked:border-gold-500 checked:bg-gold-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500"
+          />
+          <span>
+            {applyForm.smsConsent} See our{' '}
+            <Link to="/privacy-policy/" className="underline hover:text-ink">
+              Privacy Policy
+            </Link>{' '}
+            and{' '}
+            <Link to="/terms-and-conditions/" className="underline hover:text-ink">
+              Terms &amp; Conditions
+            </Link>
+            .
+          </span>
         </label>
 
         {status === 'error' && (
